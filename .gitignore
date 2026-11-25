@@ -1,4 +1,10 @@
 .DS_Store
 .env
+.env.*
+!.env.example
 node_modules/
 dist/
+.astro/
+coverage/
+*.log
+npm-debug.log*
