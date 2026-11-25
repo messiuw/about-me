@@ -3,7 +3,7 @@
 ## 1. Projekt-Setup
 
 - [x] 1.1 `git init`, Astro-Projekt (static output, `tsconfig` erweitert `astro/tsconfigs/strict`) mit `@astrojs/react` anlegen, Versionen exakt pinnen; `npm run dev` startet und `npm run build` erzeugt `dist/`
-- [ ] 1.2 ESLint, Prettier, Vitest (jsdom) und Testing Library einrichten; Skripte `dev`, `build`, `preview`, `check`, `lint`, `format`, `test` in `package.json`; `npm run lint`, `npm run check` und `npm test` (leerer Lauf) sind grün
+- [x] 1.2 ESLint, Prettier, Vitest (jsdom) und Testing Library einrichten; Skripte `dev`, `build`, `preview`, `check`, `lint`, `format`, `test` in `package.json`; `npm run lint`, `npm run check` und `npm test` (leerer Lauf) sind grün
 - [ ] 1.3 `.gitignore` (inkl. `.env`, `dist`, `node_modules`) und `README.md`-Grundgerüst (Zweck, lokale Entwicklung); Datei vorhanden und `git status` zeigt keine Build-Artefakte
 
 ## 2. Physik- und Geometriefunktionen
