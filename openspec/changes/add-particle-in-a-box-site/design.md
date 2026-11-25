@@ -15,7 +15,8 @@ Rahmenbedingungen: Ziel ist ein VPS mit Docker; Code, Kommentare und Commits auf
 
 **Non-Goals:**
 - Kein Theming/Dark Mode, keine i18n, keine Analytics.
-- Keine Container-Registry und kein automatisches Deployment aus der CI.
+- Kein automatisches Deployment aus der CI (kein SSH-Deploy, kein Watchtower): Updates auf dem VPS bleiben ein bewusster, manueller Schritt.
+- Keine Multi-Arch-Images, keine Pre-Release-Tags (`v1.0.0-rc.1`).
 
 ## Decisions
 
@@ -129,7 +130,9 @@ www.{$SITE_DOMAIN} {
 }
 ```
 
-`compose.yaml`: ein Service `web`, Ports 80, 443, 443/udp, `env_file: .env`, `restart: unless-stopped`, Named Volumes `caddy_data` (Zertifikate) und `caddy_config`.
+`compose.yaml` (Produktion): ein Service `web` mit `image: ghcr.io/messiuw/about-me:${IMAGE_TAG:?IMAGE_TAG must be set}`, Ports 80, 443, 443/udp, `env_file: .env`, `restart: unless-stopped`, Named Volumes `caddy_data` (Zertifikate) und `caddy_config`. Kein `build:`; das Fehlen von `IMAGE_TAG` bricht sofort ab, statt still `latest` zu ziehen.
+
+`compose.dev.yaml` (lokal): Override mit `build: .` und `image: about-me:dev`, damit `docker compose -f compose.yaml -f compose.dev.yaml up --build` ohne Registry funktioniert.
 - *Alternative nginx + certbot*: zwei Komponenten und Zertifikatserneuerung von Hand verdrahtet; Caddy erledigt HTTPS selbst.
 
 ### D10: Login-Easter-Egg als einfacher Link
@@ -137,13 +140,20 @@ www.{$SITE_DOMAIN} {
 - *Alternative eingebettetes Video oder eigenes Audio*: Song ist urheberrechtlich geschützt, Einbettung würde zudem Drittanbieter-Requests und eine CSP-Ausnahme erfordern.
 - *Alternative Alarm-„!“ mit selbst erzeugtem Ton*: verworfen zugunsten der einfachsten Lösung ohne JavaScript.
 
-### D11: CI
-GitHub Actions auf Push/PR gegen `main`: `npm ci` → `lint` → `check` (`astro check`) → `test` → `build` → `docker build .` ohne Push.
+### D11: CI und Release als zwei Workflows
+- `ci.yml` – Push/PR gegen `main`: `npm ci` → `lint` → `check` (`astro check`) → `test` → `build` → `docker build` für `linux/amd64` ohne Push.
+- `release.yml` – Push eines Tags `v[0-9]+.[0-9]+.[0-9]+`: dieselben Schritte wie CI, zusätzlich `check:placeholders`, dann `docker/login-action` (ghcr.io, `GITHUB_TOKEN`), `docker/metadata-action` (Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`; OCI-Labels inkl. `org.opencontainers.image.source`) und `docker/build-push-action` mit `platforms: linux/amd64` und `push: true`. Berechtigungen nur `contents: read`, `packages: write`.
 
-### D12: Platzhalter-Prüfung als eigener Schritt vor dem Deployment
-Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt sie selbst), daher läuft die Prüfung nicht in der CI – sie wäre sonst dauerhaft rot. Stattdessen `npm run check:placeholders`: ein kleines Node-Skript, das die Textinhalte in `dist/` nach `\[[A-ZÄÖÜa-zäöü -]+\]` durchsucht, Funde mit Datei ausgibt und mit Exit-Code ≠ 0 endet. Das README-Deployment ruft es vor `docker compose up -d --build` auf.
-- *Alternative im Dockerfile*: würde auch den Docker-Build der CI rot machen.
-- *Alternative als CI-Warnung*: wird erfahrungsgemäß übersehen; der Deploy-Schritt ist die Stelle, an der es zählt.
+Die gemeinsamen Schritte (Node-Setup, Install, Lint, Check, Test, Build) liegen in einem wiederverwendbaren Workflow (`workflow_call`), den beide aufrufen – keine Duplikation.
+
+Das Label `org.opencontainers.image.source` verknüpft das Paket mit dem Repository; dadurch darf der `GITHUB_TOKEN` des Repos in das private Paket pushen, ohne PAT in der CI.
+- *Alternative GitHub Release als Auslöser*: zusätzlicher manueller Schritt ohne Mehrwert; der Tag trägt die Version bereits.
+- *Alternative Version aus `package.json`*: zwei Quellen für die Version; der Tag ist die einzige.
+
+### D12: Platzhalter-Prüfung im Release
+Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt sie selbst), daher läuft die Prüfung nicht in `ci.yml` – sie wäre sonst dauerhaft rot. `npm run check:placeholders` ist ein kleines Node-Skript, das die Textinhalte in `dist/` nach `\[[A-ZÄÖÜa-zäöü -]+\]` durchsucht, Funde mit Datei ausgibt und mit Exit-Code ≠ 0 endet. `release.yml` ruft es vor dem Image-Build auf: Ein Image mit Platzhaltern kann so nicht nach GHCR gelangen.
+- *Alternative im Dockerfile*: würde auch den Docker-Build in `ci.yml` rot machen.
+- *Alternative nur als README-Schritt*: verlässt sich auf Disziplin; im Release ist es erzwungen.
 
 ## Risks / Trade-offs
 
@@ -152,16 +162,21 @@ Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt
 - [Ohne JS nur n = 1 sichtbar] → akzeptiert; Kerninformation und Kontaktlinks bleiben erreichbar.
 - [Platzhalter-Regex trifft legitimen Text in eckigen Klammern] → Regex nur auf sichtbare Textknoten anwenden; bei Fehlalarm gezielt anpassen.
 - [Rate-Limits von Let's Encrypt bei wiederholtem Neuaufsetzen] → `caddy_data` als persistentes Volume; erste Tests ggf. mit Staging-CA (`acme_ca`).
+- [Erster Push in ein noch nicht existierendes privates Paket scheitert an fehlenden Rechten] → Paket entsteht beim ersten Release; falls GitHub den Push verweigert, im Paket unter „Manage Actions access“ das Repository mit Schreibrecht eintragen (im README beschrieben).
+- [PAT auf dem VPS läuft ab] → Fine-grained/Classic Token nur mit `read:packages` und Ablaufdatum; Erneuerung im README beschrieben. Laufende Container sind davon nicht betroffen, nur der nächste Pull.
+- [Tag auf falschem Commit] → Tags nur von `main` setzen; ein fehlerhaftes Release wird nicht überschrieben, sondern durch eine neue Patch-Version ersetzt.
 
 ## Migration Plan
 
 Kein Bestand. Inbetriebnahme:
 1. DNS `A`/`AAAA` für Domain und `www` auf VPS-IP; Firewall: 22, 80/tcp, 443/tcp, 443/udp.
-2. Docker + Compose-Plugin installieren, Repo klonen, `.env` aus `.env.example`.
-3. `docker compose up -d --build`; Abnahme über die Szenarien in `specs/site-hosting`.
-4. Rollback: vorherigen Commit auschecken und `docker compose up -d --build`.
+2. Erstes Release: Tag `v1.0.0` auf `main` pushen; `release.yml` legt das private Paket an.
+3. Auf dem VPS: Docker + Compose-Plugin installieren, `compose.yaml` und `.env` (aus `.env.example`, mit `IMAGE_TAG=1.0.0`) ablegen, `docker login ghcr.io` mit PAT (`read:packages`).
+4. `docker compose pull && docker compose up -d`; Abnahme über die Szenarien in `specs/site-hosting`.
+5. Update: `IMAGE_TAG` erhöhen, `docker compose pull && docker compose up -d`.
+6. Rollback: `IMAGE_TAG` auf die vorherige Version, `docker compose up -d`.
 
-Lokaler Container-Test: `SITE_DOMAIN=localhost` – Caddy stellt dann ein lokales Zertifikat aus.
+Lokaler Container-Test: `docker compose -f compose.yaml -f compose.dev.yaml up --build` mit `SITE_DOMAIN=localhost` – Caddy stellt dann ein lokales Zertifikat aus.
 
 ## Open Questions
 
