@@ -12,7 +12,8 @@ Es gibt noch keine persönliche Website. Das Design „Teilchen im Kasten“ (De
 - Wellenfunktionen und Energieniveaus werden aus Formeln berechnet statt aus hartkodierten Polylinien übernommen.
 - Fonts (Space Grotesk, IBM Plex Mono) werden selbst gehostet; die Seite lädt nichts von Drittanbietern.
 - Auslieferung über ein Multi-Stage-Docker-Image (Node-Build → `caddy:2-alpine`), `compose.yaml`, Caddyfile mit automatischem HTTPS, `www`-Weiterleitung und Security-Headern.
-- CI mit Lint, Typecheck, Tests, Build, Docker-Build und Platzhalter-Prüfung.
+- CI mit Lint, Typecheck, Tests, Build und Docker-Build.
+- Noch unbekannte Angaben stehen als Platzhalter im Inhalt und werden vom Betreiber selbst gepflegt; eine eigene Prüfung vor dem Deployment verhindert, dass Platzhalter live gehen.
 - Der „Login“-Link aus dem Design wird ein Easter-Egg: Er führt auf das offizielle Musikvideo „Never Gonna Give You Up“ auf YouTube (Rickroll). Es gibt keinen echten Login.
 - Bewusst weggelassen: die Akzentfarben-Auswahl des Canvas (Akzent ist ein fester Token).
 
@@ -31,5 +32,5 @@ Es gibt noch keine persönliche Website. Das Design „Teilchen im Kasten“ (De
 - Neues Repository `~/Development/about-me` (bisher nur OpenSpec-Struktur).
 - Abhängigkeiten: Astro, `@astrojs/react`, React, `@fontsource/space-grotesk`, `@fontsource/ibm-plex-mono`, Vitest, Testing Library, ESLint, Prettier.
 - Infrastruktur: VPS mit Docker + Compose, DNS-Einträge (`A`/`AAAA` für Domain und `www`), offene Ports 80/tcp, 443/tcp, 443/udp.
-- Offene Entscheidungen vor Go-live: GitHub-URL, Mail-Adresse, Dissertationstitel, Domain, Meta/OG-Bild, Lizenz.
+- Pflegt der Betreiber selbst (Umsetzung nutzt Platzhalter bzw. Beispielwerte): GitHub-URL, Mail-Adresse, Dissertationstitel, Domain (`.env`), Favicon/OG-Bild, Lizenz.
 - Bewusst nicht enthalten: Impressum und Datenschutzerklärung (Entscheidung des Betreibers).

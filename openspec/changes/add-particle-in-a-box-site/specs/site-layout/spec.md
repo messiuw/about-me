@@ -47,13 +47,23 @@ Der Link „Login“ SHALL wie ein gewöhnlicher Login-Link aussehen und MUST au
 - **WHEN** der Besucher auf „Login“ klickt
 - **THEN** führt der Link trotzdem zum Musikvideo
 
-### Requirement: Keine Platzhalter live
-Die ausgelieferte Seite MUST NOT Platzhalter in eckigen Klammern (z. B. `[MAIL-ADRESSE]`) enthalten.
+### Requirement: Platzhalter für fehlende Angaben
+Noch unbekannte Angaben (GitHub-URL, Mail-Adresse, Dissertationstitel) SHALL als Platzhalter in eckigen Klammern im Inhalt stehen, z. B. `[MAIL-ADRESSE]`. Eine Prüfung MUST vor dem Deployment verhindern, dass die Seite mit Platzhaltern live geht; Build und CI MUST mit Platzhaltern weiterhin erfolgreich sein.
 
-#### Scenario: Build mit Platzhalter
+#### Scenario: Entwicklung mit Platzhaltern
 - **GIVEN** im Inhalt steht noch `[Titel der Dissertation]`
 - **WHEN** die CI läuft
-- **THEN** schlägt sie fehl
+- **THEN** ist sie grün
+
+#### Scenario: Prüfung vor dem Deployment
+- **GIVEN** im Inhalt steht noch `[MAIL-ADRESSE]`
+- **WHEN** die Platzhalter-Prüfung ausgeführt wird
+- **THEN** schlägt sie fehl und nennt den gefundenen Platzhalter
+
+#### Scenario: Alle Angaben ersetzt
+- **GIVEN** alle Platzhalter sind durch echte Werte ersetzt
+- **WHEN** die Platzhalter-Prüfung ausgeführt wird
+- **THEN** ist sie erfolgreich
 
 ### Requirement: Responsive Darstellung
 Die Seite MUST von 360 px bis mindestens 1440 px Breite ohne horizontales Scrollen bedienbar sein.

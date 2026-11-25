@@ -138,7 +138,12 @@ www.{$SITE_DOMAIN} {
 - *Alternative Alarm-„!“ mit selbst erzeugtem Ton*: verworfen zugunsten der einfachsten Lösung ohne JavaScript.
 
 ### D11: CI
-GitHub Actions auf Push/PR gegen `main`: `npm ci` → `lint` → `check` (`astro check`) → `test` → `build` → Platzhalter-Prüfung auf `dist/` (Regex `\[[A-ZÄÖÜa-zäöü -]+\]` in Textinhalten) → `docker build .` ohne Push.
+GitHub Actions auf Push/PR gegen `main`: `npm ci` → `lint` → `check` (`astro check`) → `test` → `build` → `docker build .` ohne Push.
+
+### D12: Platzhalter-Prüfung als eigener Schritt vor dem Deployment
+Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt sie selbst), daher läuft die Prüfung nicht in der CI – sie wäre sonst dauerhaft rot. Stattdessen `npm run check:placeholders`: ein kleines Node-Skript, das die Textinhalte in `dist/` nach `\[[A-ZÄÖÜa-zäöü -]+\]` durchsucht, Funde mit Datei ausgibt und mit Exit-Code ≠ 0 endet. Das README-Deployment ruft es vor `docker compose up -d --build` auf.
+- *Alternative im Dockerfile*: würde auch den Docker-Build der CI rot machen.
+- *Alternative als CI-Warnung*: wird erfahrungsgemäß übersehen; der Deploy-Schritt ist die Stelle, an der es zählt.
 
 ## Risks / Trade-offs
 
@@ -160,7 +165,5 @@ Lokaler Container-Test: `SITE_DOMAIN=localhost` – Caddy stellt dann ein lokale
 
 ## Open Questions
 
-- Konkrete Werte für GitHub-URL, Mail-Adresse, Dissertationstitel (CI verhindert Go-live mit Platzhaltern).
-- Konkrete Domain und LTS-Version von Node zum Umsetzungszeitpunkt.
-- Seitentitel/Description-Text, Favicon, OG-Bild.
-- Lizenz des Repositories.
+- Konkrete Werte für GitHub-URL, Mail-Adresse, Dissertationstitel, Domain, Favicon/OG-Bild und Lizenz trägt der Betreiber selbst ein; die Umsetzung verwendet Platzhalter (`[GITHUB-URL]`, `[MAIL-ADRESSE]`, `[Titel der Dissertation]`), `example.com` in `.env.example`, ein schlichtes SVG-Favicon und keine Lizenzdatei.
+- LTS-Version von Node zum Umsetzungszeitpunkt.

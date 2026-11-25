@@ -37,20 +37,20 @@
 - [ ] 6.1 `Dockerfile` (Multi-Stage, gepinnte Versionen), `.dockerignore`, `Caddyfile` (D9), `compose.yaml`, `.env.example`; `docker compose config` ist gültig und `docker build .` läuft durch
 - [ ] 6.2 Astro so konfigurieren, dass keine Inline-Skripte/-Styles entstehen (oder CSP-Hashes nutzen); lokal mit `SITE_DOMAIN=localhost` starten und prüfen: Niveau-Auswahl funktioniert, Konsole ohne CSP-Verletzung
 - [ ] 6.3 Lokal per `curl -kI` prüfen: Security-Header gesetzt, kein `Server`-Header, `/_astro/*` mit `immutable`-Cache, gzip-Antwort, `/irgendwas` liefert 404-Seite mit Status 404
-- [ ] 6.4 README um Deployment ergänzen (DNS, Firewall, `.env`, `docker compose up -d --build`, Update, Rollback); Befehle im README entsprechen den getesteten
+- [ ] 6.4 `npm run check:placeholders` (D12): Skript durchsucht `dist/` nach Platzhaltern, gibt Funde mit Datei aus und endet mit Exit-Code ≠ 0; Vitest-Test mit Fixture-Verzeichnis deckt „Platzhalter gefunden“ und „keine Platzhalter“ ab; gegen den aktuellen Build schlägt es mit den drei Platzhaltern fehl
+- [ ] 6.5 README um Deployment ergänzen (DNS, Firewall, `.env`, Platzhalter ersetzen, `npm run check:placeholders`, `docker compose up -d --build`, Update, Rollback) und auflisten, welche Platzhalter wo stehen; Befehle im README entsprechen den getesteten
 
 ## 7. CI
 
-- [ ] 7.1 GitHub-Actions-Workflow: `npm ci`, `lint`, `check`, `test`, `build`, `docker build .` auf Push/PR gegen `main`; Workflow läuft lokal mit `act` oder nach erstem Push grün
-- [ ] 7.2 Platzhalter-Prüfung auf `dist/` als CI-Schritt; schlägt mit den aktuellen Platzhaltern fehl und ist grün, sobald sie ersetzt sind (lokal per Skript nachgewiesen)
+- [ ] 7.1 GitHub-Actions-Workflow: `npm ci`, `lint`, `check`, `test`, `build`, `docker build .` auf Push/PR gegen `main`, ohne Platzhalter-Prüfung; Workflow ist nach dem ersten Push trotz Platzhaltern grün
 
-## 8. Integration und Go-live
+## 8. Integration
 
-- [ ] 8.1 Platzhalter (GitHub-URL, Mail, Dissertationstitel) ersetzen; CI vollständig grün
-- [ ] 8.2 Lighthouse (mobil) auf `npm run preview`: Performance, Accessibility, Best Practices, SEO jeweils ≥ 95, keine Kontrastfehler, keine Drittanbieter-Requests
-- [ ] 8.3 Deployment auf dem VPS nach README; alle Szenarien aus `specs/site-hosting` gegen die echte Domain geprüft (HTTPS gültig, HTTP- und www-Weiterleitung, Header, Zertifikat übersteht `docker compose up -d --build`)
+- [ ] 8.1 Lighthouse (mobil) auf `npm run preview`: Performance, Accessibility, Best Practices, SEO jeweils ≥ 95, keine Kontrastfehler, keine Drittanbieter-Requests
 
 ## Workflow follow-up
 
+- Betreiber: Platzhalter, Domain, Favicon/OG-Bild und Lizenz einpflegen; `npm run check:placeholders` ist grün.
+- Betreiber: Deployment auf dem VPS nach README; Szenarien aus `specs/site-hosting` gegen die echte Domain prüfen (HTTPS, HTTP- und www-Weiterleitung, Header, Zertifikat übersteht `docker compose up -d --build`).
 - Reviewer-Durchlauf vor dem ersten PR.
 - Change nach Go-live archivieren (`openspec archive add-particle-in-a-box-site`) und die entstandenen Hauptspecs prüfen.
