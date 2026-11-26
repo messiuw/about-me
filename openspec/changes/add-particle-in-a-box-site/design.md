@@ -147,7 +147,19 @@ www.{$SITE_DOMAIN} {
 	import security_headers
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
+
+http:// {
+	import security_headers
+	abort
+}
+
+https:// {
+	import security_headers
+	abort
+}
 ```
+
+Fremde Hosts bzw. Aufrufe per IP werden per `abort` ohne Antwort geschlossen. Bekannte Ausnahme: Ein HTTP/1.1-Request ohne Host-Header bekommt von der Go-HTTP-Schicht unter Caddy ein nacktes `400` (ohne `Server`-, aber auch ohne Security-Header); das lässt sich im Caddyfile nicht abfangen.
 
 Die Ressourcen-Direktiven der CSP (`default-src`, `script-src`, `style-src`, `font-src`, `img-src`) stehen nicht im Header, sondern im `<meta>` der HTML-Seiten (D13): Bei zwei Policies erzwingt der Browser die Schnittmenge, ein `script-src 'self'` im Header würde die per Hash erlaubten Inline-Skripte blockieren.
 

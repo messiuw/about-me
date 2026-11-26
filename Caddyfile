@@ -44,3 +44,13 @@ www.{$SITE_DOMAIN} {
 	import security_headers
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
+
+http:// {
+	import security_headers
+	abort
+}
+
+https:// {
+	import security_headers
+	abort
+}
