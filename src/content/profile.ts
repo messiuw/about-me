@@ -4,6 +4,8 @@ export interface FooterLink {
 }
 
 export interface Profile {
+  readonly pageTitle: string;
+  readonly pageDescription: string;
   readonly formulaLine: string;
   readonly name: string;
   readonly subtitle: string;
@@ -12,6 +14,9 @@ export interface Profile {
 }
 
 export const profile: Profile = {
+  pageTitle: 'Matthias – Teilchen im Kasten',
+  pageDescription:
+    'Matthias – Softwareentwickler, Dr. rer. nat. in theoretischer Chemie. Sein Werdegang als Energieniveaus eines Teilchens im Kasten.',
   formulaLine: 'Ĥψₙ = Eₙψₙ · Eₙ = n²h² / 8mL²',
   name: 'Matthias',
   subtitle: 'Softwareentwickler · Dr. rer. nat. in theoretischer Chemie',

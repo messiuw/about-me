@@ -18,7 +18,7 @@
 
 ## 4. Seitenrahmen (site-layout)
 
-- [ ] 4.1 `BaseLayout.astro` mit `lang="de"`, `<title>`, `<meta name="description">`, Viewport; gebautes `dist/index.html` enthält alle drei Angaben
+- [x] 4.1 `BaseLayout.astro` mit `lang="de"`, `<title>`, `<meta name="description">`, Viewport; gebautes `dist/index.html` enthält alle drei Angaben
 - [ ] 4.2 `SiteHeader.astro` (Formelzeile, einzige `h1`, Untertitel, H1-Größe per `clamp()`) und `SiteFooter.astro` (GitHub, Mail, LinkedIn, rechtsbündig gedämpft „Login“ aus `profile.loginLink`); visuell gegen Artboard bei 1280 px geprüft
 - [ ] 4.3 Login-Easter-Egg prüfen: Im gebauten `dist/index.html` zeigt „Login“ auf `https://www.youtube.com/watch?v=dQw4w9WgXcQ` ohne `target`; Klick öffnet das Video im selben Tab; beim Laden der Seite kein Request an YouTube (Netzwerk-Tab)
 - [ ] 4.4 `pages/index.astro` (zunächst ohne Insel) und `pages/404.astro` im selben Layout mit Link zur Startseite; `npm run build` erzeugt `index.html` und `404.html`

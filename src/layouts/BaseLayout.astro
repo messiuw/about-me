@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+import { profile } from '../content/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = profile.pageTitle, description = profile.pageDescription } =
+  Astro.props;
+---
+
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
