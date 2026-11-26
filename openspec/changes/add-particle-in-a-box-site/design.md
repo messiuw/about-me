@@ -34,7 +34,6 @@ Diagramm, Panel und Buttons teilen den Zustand „gewähltes Niveau“, daher ei
 ```
 src/
 ├─ content/      profile.ts, career.ts          – typisierte Daten
-├─ integrations/ externalize-inline.ts          – Build-Hook: Inline-Code auslagern (D13)
 ├─ lib/          particleInBox.ts (+ test)      – reine Funktionen
 ├─ styles/       tokens.css, global.css
 ├─ layouts/      BaseLayout.astro               – <html lang="de">, Meta, Fonts, Hintergrund
@@ -112,7 +111,7 @@ Caddyfile (Kern):
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+		Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
 		-Server
 	}
 }
@@ -142,6 +141,8 @@ www.{$SITE_DOMAIN} {
 }
 ```
 
+Die Ressourcen-Direktiven der CSP (`default-src`, `script-src`, `style-src`, `font-src`, `img-src`) stehen nicht im Header, sondern im `<meta>` der HTML-Seiten (D13): Bei zwei Policies erzwingt der Browser die Schnittmenge, ein `script-src 'self'` im Header würde die per Hash erlaubten Inline-Skripte blockieren.
+
 `compose.yaml` (Produktion): ein Service `web` mit `image: ghcr.io/messiuw/about-me:${IMAGE_TAG:?IMAGE_TAG must be set}`, Ports 80, 443, 443/udp, `environment` mit `SITE_DOMAIN: ${SITE_DOMAIN:?…}` und `ACME_EMAIL: ${ACME_EMAIL:?…}` (aus `.env`, fehlende Werte brechen ab), `restart: unless-stopped`, Named Volumes `caddy_data` (Zertifikate) und `caddy_config`. Kein `build:`; das Fehlen von `IMAGE_TAG` bricht sofort ab, statt still `latest` zu ziehen.
 
 `compose.dev.yaml` (lokal): Override mit `build: .` und `image: about-me:dev`, damit `docker compose -f compose.yaml -f compose.dev.yaml up --build` ohne Registry funktioniert.
@@ -167,15 +168,15 @@ Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt
 - *Alternative im Dockerfile*: würde auch den Docker-Build in `ci.yml` rot machen.
 - *Alternative nur als README-Schritt*: verlässt sich auf Disziplin; im Release ist es erzwungen.
 
-### D13: Inline-Skripte und -Styles nach dem Build auslagern
-Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-Skript) immer inline; dafür gibt es keine Option. Die eingebaute CSP-Unterstützung (`security.csp`) schreibt die Hashes nur in ein `<meta http-equiv>`; als HTTP-Header gibt Astro sie nur über Adapter mit `staticHeaders` aus. Zusammen mit dem Caddy-Header `script-src 'self'` (D9) gelten beide Policies – die Inline-Skripte blieben blockiert. Deshalb setzt der Build `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0`, und die Integration `src/integrations/externalize-inline.ts` lagert im Hook `astro:build:done` jedes attributlose Inline-`<script>`/`<style>` in `_astro/inline.<hash>.js|css` aus (Inhalts-Hash im Namen → nach D9 immutable cachebar; Reihenfolge bleibt, Skripte bleiben klassisch und synchron). Verbleibt danach Inline-Code (`<script>` ohne `src`, `<style>`, `style=`-Attribut, `on…=`-Handler), bricht der Build ab.
-- *Alternative `security.csp`*: Hashes nur per `<meta>`, durch den Header aus D9 wirkungslos.
-- *Alternative Hashes im Caddyfile*: ändern sich mit jedem Astro-Update/Build und müssten synchron gepflegt werden.
+### D13: CSP für Inline-Code über Astros `security.csp`
+Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-Skript) immer inline. `security.csp` berechnet beim Build sha256-Hashes aller Inline-Skripte und -Styles und schreibt sie zusammen mit den konfigurierten Direktiven (`default-src 'self'`, `img-src 'self' data:`, `font-src 'self'`, `script-src`/`style-src 'self'` + Hashes) als `<meta http-equiv>` in jede Seite. Weil Browser bei zwei Policies die Schnittmenge erzwingen, enthält der Caddy-Header (D9) nur Direktiven ohne Ressourcenbezug bzw. solche, die im `<meta>` nicht wirken (`frame-ancestors`, `base-uri`, `form-action`). `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0` halten den übrigen Inline-Anteil klein.
+- *Alternative eigene Build-Integration* (Inline-Code nach `_astro/` auslagern; umgesetzt und wieder verworfen): eigener Regex-basierter HTML-Nachbearbeiter, den Astro-Updates brechen können; mehr eigener Code für ein Problem, das Astro selbst löst.
+- *Alternative vollständige CSP im Caddy-Header mit Hashes*: Hashes ändern sich mit Astro-Updates und müssten synchron im Caddyfile gepflegt werden.
 - *Alternative `'unsafe-inline'`*: schwächt die CSP.
 
 ## Risks / Trade-offs
 
-- [Astro inlined kleine Skripte/Styles → CSP blockiert sie] → `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0` setzen und das Island-Bootstrap per Build-Hook auslagern (D13); Szenario „Keine CSP-Verletzung“ manuell prüfen.
+- [Astro inlined kleine Skripte/Styles → CSP blockiert sie] → `security.csp` mit Hashes im `<meta>`, Caddy-Header ohne Ressourcen-Direktiven (D13); Szenario „Keine CSP-Verletzung“ manuell prüfen.
 - [React-Runtime (~45 kB gz) für eine kleine Insel] → bewusst akzeptiert für Lesbarkeit und Testbarkeit; Wechsel auf Preact (`@astrojs/preact`) wäre ohne Komponentenumbau möglich.
 - [Ohne JS nur n = 1 sichtbar] → akzeptiert; Kerninformation und Kontaktlinks bleiben erreichbar.
 - [Platzhalter-Regex trifft legitimen Text in eckigen Klammern] → Regex nur auf sichtbare Textknoten anwenden; bei Fehlalarm gezielt anpassen.

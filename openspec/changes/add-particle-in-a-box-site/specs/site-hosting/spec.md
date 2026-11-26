@@ -85,11 +85,15 @@ Aufrufe über HTTP oder über `www.<SITE_DOMAIN>` MUST dauerhaft auf `https://<S
 - **THEN** antwortet der Server mit einer permanenten Weiterleitung auf `https://<SITE_DOMAIN>/404-test`
 
 ### Requirement: Security-Header
-Jede Antwort MUST HSTS, `X-Content-Type-Options: nosniff`, eine Referrer-Policy, eine Permissions-Policy und eine Content-Security-Policy setzen, die nur Ressourcen der eigenen Herkunft erlaubt und Einbettung in fremde Seiten verbietet. Der `Server`-Header MUST NOT gesendet werden.
+Jede Antwort MUST HSTS, `X-Content-Type-Options: nosniff`, eine Referrer-Policy, eine Permissions-Policy und eine Content-Security-Policy mit `frame-ancestors 'none'` setzen. HTML-Seiten MUST zusätzlich per `<meta http-equiv="content-security-policy">` eine Policy enthalten, die Skripte, Styles, Fonts und Bilder auf die eigene Herkunft beschränkt; Inline-Code ist nur per Hash erlaubt, `'unsafe-inline'` MUST NOT verwendet werden. Der `Server`-Header MUST NOT gesendet werden.
 
 #### Scenario: Header-Prüfung
 - **WHEN** `curl -I https://<SITE_DOMAIN>/` ausgeführt wird
 - **THEN** sind `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` und `Content-Security-Policy` mit `frame-ancestors 'none'` gesetzt und es gibt keinen `Server`-Header
+
+#### Scenario: Ressourcen-Policy im HTML
+- **WHEN** `dist/index.html` gebaut ist
+- **THEN** enthält es ein `<meta http-equiv="content-security-policy">` mit `default-src 'self'`, `script-src 'self'` und `style-src 'self'` samt `sha256-`-Hashes aller Inline-Skripte und -Styles und ohne `'unsafe-inline'`
 
 #### Scenario: Keine CSP-Verletzung
 - **WHEN** die Seite im Browser geladen und ein Niveau gewählt wird
