@@ -25,7 +25,7 @@
 
 ## 5. Career Explorer (career-explorer)
 
-- [ ] 5.1 `EnergyLevel.tsx` + `EnergyDiagram.tsx`: SVG mit Kasten, Wänden, Achsenbeschriftung, Niveaus aus `particleInBox`; Hit-Flächen 44 px, `aria-hidden`, nicht fokussierbar; SVG mit `role="img"` und `aria-label`
+- [x] 5.1 `EnergyLevel.tsx` + `EnergyDiagram.tsx`: SVG mit Kasten, Wänden, Achsenbeschriftung, Niveaus aus `particleInBox`; Hit-Flächen 44 px, `aria-hidden`, nicht fokussierbar; SVG mit `role="img"` und `aria-label`
 - [ ] 5.2 `LevelPanel.tsx`: gestapelte Panels (D6) mit Zeitraum, `energyLabel`, „n = {n} · {tag}“, `wavefunctionLabel`, Titel, Text; `aria-live="polite"`
 - [ ] 5.3 `LevelSelector.tsx`: Button-Gruppe „ZUSTAND WÄHLEN“ mit `aria-pressed`, min. 44 px Höhe, sichtbarer `:focus-visible`-Ring
 - [ ] 5.4 `CareerExplorer.tsx` als einziger Zustandsbesitzer (Start n = 1), in `index.astro` mit `client:load` einbinden; Layout wie Artboard (Diagramm `flex: 1 1 460px`, Panel `flex: 1 1 360px`)
