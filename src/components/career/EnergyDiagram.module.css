@@ -1,0 +1,20 @@
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.background {
+  fill: var(--color-surface);
+  fill-opacity: 0.6;
+}
+
+.wall {
+  stroke: var(--color-ink);
+}
+
+.axis {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--color-ink-muted);
+}

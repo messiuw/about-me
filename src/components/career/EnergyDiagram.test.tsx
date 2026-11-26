@@ -1,0 +1,31 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { EnergyDiagram } from './EnergyDiagram';
+
+const LEVELS = [1, 2, 3, 4, 5] as const;
+
+describe('EnergyDiagram', () => {
+  it('renders an accessible image with five levels', () => {
+    const { container } = render(
+      <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
+    );
+    expect(screen.getByRole('img')).toHaveAccessibleName(
+      'Energieniveaus und Wellenfunktionen eines Teilchens im Kasten, n = 1 bis 5',
+    );
+    expect(container.querySelectorAll('polyline')).toHaveLength(5);
+    expect(screen.getByText('n=3 · E₃ = 9E₁')).toBeInTheDocument();
+  });
+
+  it('hides non-focusable hit areas and reports clicks', () => {
+    const onSelect = vi.fn();
+    render(
+      <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={onSelect} />,
+    );
+    const hit = screen.getByTestId('hit-4');
+    expect(hit).toHaveAttribute('aria-hidden', 'true');
+    expect(hit).not.toHaveAttribute('tabindex');
+    expect(hit).not.toHaveAttribute('role');
+    fireEvent.click(hit);
+    expect(onSelect).toHaveBeenCalledWith(4);
+  });
+});

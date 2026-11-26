@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { profile } from '../content/profile';
+
+const { notFound } = profile;
+---
+
+<BaseLayout title={notFound.pageTitle} description={notFound.pageDescription}>
+  <main class="not-found">
+    <p class="formula">{notFound.formulaLine}</p>
+    <h1>{notFound.heading}</h1>
+    <p class="text">{notFound.text}</p>
+    <a href="/">{notFound.homeLinkLabel}</a>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .not-found {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 0.5rem + 8vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .text {
+    font-size: 20px;
+  }
+
+  a {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+</style>

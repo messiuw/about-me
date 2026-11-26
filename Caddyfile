@@ -1,0 +1,56 @@
+{
+	email {$ACME_EMAIL}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+		-Server
+	}
+}
+
+http://{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
+	import security_headers
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+{$SITE_DOMAIN} {
+	root * /srv
+	encode zstd gzip
+	file_server
+	import security_headers
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@unhashed not path /_astro/*
+	header @unhashed Cache-Control "no-cache"
+	handle_errors {
+		import security_headers
+		request_header -If-None-Match
+		request_header -If-Modified-Since
+		request_header -If-Match
+		request_header -If-Unmodified-Since
+		header Cache-Control "no-cache"
+		encode zstd gzip
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.{$SITE_DOMAIN} {
+	import security_headers
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+http:// {
+	import security_headers
+	abort
+}
+
+https:// {
+	import security_headers
+	abort
+}

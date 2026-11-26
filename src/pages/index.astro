@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { CareerExplorer } from '../components/career/CareerExplorer';
+import { careerStations } from '../content/career';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <CareerExplorer client:load stations={careerStations} />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  main {
+    width: 100%;
+    max-width: 1080px;
+  }
+</style>

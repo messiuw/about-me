@@ -26,3 +26,8 @@ context: |
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+
+operations:
+  apply:
+    guidance:
+      - "Implement each task in tasks.md via the openspec-implementer subagent (Sonnet), then review it via the openspec-reviewer subagent (Opus) before checking it off. See CLAUDE.md for the full loop."

@@ -104,8 +104,12 @@ Auswahlzustand und Panelwechsel MUST für Screenreader wahrnehmbar sein, und das
 - **THEN** liest er „Energieniveaus und Wellenfunktionen eines Teilchens im Kasten, n = 1 bis 5“
 
 ### Requirement: Klickflächen
-Alle Auswahlflächen MUST mindestens 44 px hoch sein.
+Die Buttons der Niveau-Auswahl MUST mindestens 44 px hoch sein und sind die verlässliche Touch-Bedienung. Die Klickflächen der Diagramm-Niveaus SHALL 44 Einheiten des SVG-Koordinatensystems hoch sein und skalieren mit dem Diagramm; auf schmalen Bildschirmen dürfen sie daher kleiner als 44 px sein.
 
 #### Scenario: Touch-Bedienung
 - **WHEN** die Seite auf einem Smartphone geöffnet ist
-- **THEN** sind Buttons und Diagramm-Niveaus jeweils mindestens 44 px hoch antippbar
+- **THEN** sind die Buttons der Niveau-Auswahl jeweils mindestens 44 px hoch antippbar
+
+#### Scenario: Diagramm-Niveaus auf schmalem Bildschirm
+- **WHEN** das Diagramm auf einem 360 px breiten Bildschirm verkleinert dargestellt wird
+- **THEN** wählt ein Tippen auf ein Diagramm-Niveau weiterhin dieses Niveau, auch wenn seine Klickfläche kleiner als 44 px ist
