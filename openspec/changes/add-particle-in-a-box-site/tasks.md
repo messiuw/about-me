@@ -41,7 +41,7 @@
 ## 7. CI und Release
 
 - [x] 7.1 Wiederverwendbarer Workflow (`workflow_call`) mit Node-Setup, `npm ci`, `lint`, `check`, `test`, `build`; `ci.yml` ruft ihn auf Push/PR gegen `main` auf und baut danach das Image für `linux/amd64` ohne Push; nach dem Push des Branches ist der Lauf trotz Platzhaltern grün
-- [ ] 7.2 `release.yml` (D11/D12) auf Tags `v[0-9]+.[0-9]+.[0-9]+`: gemeinsamer Workflow, Login bei ghcr.io mit `GITHUB_TOKEN`, Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`, OCI-Labels, Push für `linux/amd64`; Berechtigungen nur `contents: read`, `packages: write`; `actionlint` meldet keine Fehler. Echter Lauf erst nach Ersetzen der Platzhalter (Betreiber)
+- [x] 7.2 `release.yml` (D11/D12) auf Tags `v[0-9]+.[0-9]+.[0-9]+`: gemeinsamer Workflow, Login bei ghcr.io mit `GITHUB_TOKEN`, Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`, OCI-Labels, Push für `linux/amd64`; Berechtigungen nur `contents: read`, `packages: write`; Workflow-Syntax, Ausdrücke und Action-Inputs im Review geprüft (actionlint auf Wunsch des Betreibers nicht eingesetzt). Echter Lauf erst nach Ersetzen der Platzhalter (Betreiber)
 - [ ] 7.3 README: Entwicklung, lokaler Container (`compose.dev.yaml`), Release (Tag setzen, Platzhalter vorher ersetzen, ggf. „Manage Actions access“ des Pakets), Deployment auf dem VPS (DNS, Firewall, PAT mit `read:packages`, `docker login ghcr.io`, `.env`, `docker compose pull && docker compose up -d`), Update, Rollback, PAT-Erneuerung; Liste, welche Platzhalter wo stehen; Befehle im README entsprechen den getesteten
 
 ## 8. Integration
