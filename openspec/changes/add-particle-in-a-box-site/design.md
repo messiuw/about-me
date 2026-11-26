@@ -128,6 +128,8 @@ http://{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
 	import security_headers
 	@hashed path /_astro/*
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@unhashed not path /_astro/*
+	header @unhashed Cache-Control "no-cache"
 	handle_errors {
 		import security_headers
 		rewrite * /404.html
