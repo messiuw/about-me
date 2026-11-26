@@ -184,7 +184,7 @@ Das Label `org.opencontainers.image.source` verknüpft das Paket mit dem Reposit
 - *Alternative Version aus `package.json`*: zwei Quellen für die Version; der Tag ist die einzige.
 
 ### D12: Platzhalter-Prüfung im Release
-Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt sie selbst), daher läuft die Prüfung nicht in `ci.yml` – sie wäre sonst dauerhaft rot. `npm run check:placeholders` ist ein kleines Node-Skript, das die Textinhalte in `dist/` nach `\[[A-ZÄÖÜa-zäöü -]+\]` durchsucht, Funde mit Datei ausgibt und mit Exit-Code ≠ 0 endet. `release.yml` ruft es vor dem Image-Build auf: Ein Image mit Platzhaltern kann so nicht nach GHCR gelangen.
+Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt sie selbst), daher läuft die Prüfung nicht in `ci.yml` – sie wäre sonst dauerhaft rot. `npm run check:placeholders` ist ein kleines Node-Skript, das die Textinhalte in `dist/` nach `\[[A-ZÄÖÜa-zäöüß -]+\]` durchsucht, Funde mit Datei, Zeile und Kontext ausgibt und mit Exit-Code ≠ 0 endet. `release.yml` ruft es vor dem Image-Build auf: Ein Image mit Platzhaltern kann so nicht nach GHCR gelangen.
 - *Alternative im Dockerfile*: würde auch den Docker-Build in `ci.yml` rot machen.
 - *Alternative nur als README-Schritt*: verlässt sich auf Disziplin; im Release ist es erzwungen.
 
@@ -199,7 +199,7 @@ Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-S
 - [Astro inlined kleine Skripte/Styles → CSP blockiert sie] → `security.csp` mit Hashes im `<meta>`, Caddy-Header ohne Ressourcen-Direktiven (D13); Szenario „Keine CSP-Verletzung“ manuell prüfen.
 - [React-Runtime (~45 kB gz) für eine kleine Insel] → bewusst akzeptiert für Lesbarkeit und Testbarkeit; Wechsel auf Preact (`@astrojs/preact`) wäre ohne Komponentenumbau möglich.
 - [Ohne JS nur n = 1 sichtbar] → akzeptiert; Kerninformation und Kontaktlinks bleiben erreichbar.
-- [Platzhalter-Regex trifft legitimen Text in eckigen Klammern] → Regex nur auf sichtbare Textknoten anwenden; bei Fehlalarm gezielt anpassen.
+- [Platzhalter-Regex trifft legitimen Text in eckigen Klammern] → Regex auf HTML-Text und Attributwerte anwenden (nötig für die href-Platzhalter); ausführbare Inline-Skripte und -Styles sowie JS- und CSS-Dateien werden nicht durchsucht; bei Fehlalarm gezielt anpassen.
 - [Rate-Limits von Let's Encrypt bei wiederholtem Neuaufsetzen] → `caddy_data` als persistentes Volume; erste Tests ggf. mit Staging-CA (`acme_ca`).
 - [Erster Push in ein noch nicht existierendes privates Paket scheitert an fehlenden Rechten] → Paket entsteht beim ersten Release; falls GitHub den Push verweigert, im Paket unter „Manage Actions access“ das Repository mit Schreibrecht eintragen (im README beschrieben).
 - [PAT auf dem VPS läuft ab] → Fine-grained/Classic Token nur mit `read:packages` und Ablaufdatum; Erneuerung im README beschrieben. Laufende Container sind davon nicht betroffen, nur der nächste Pull.
