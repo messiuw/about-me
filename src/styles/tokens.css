@@ -1,0 +1,20 @@
+:root {
+  --color-ink: #1b2a4a;
+  --color-ink-muted: #4a5672;
+  --color-ink-body: #33415f;
+  --color-level-idle: #9aa3b5;
+  --color-wave-idle: #7b86a0;
+  --color-accent: #c2410c;
+  --color-surface: #ffffff;
+  --color-paper: #f6f7f9;
+
+  --grid-major: rgba(27, 42, 74, 0.06);
+  --grid-minor: rgba(27, 42, 74, 0.03);
+  --grid-major-size: 50px;
+  --grid-minor-size: 10px;
+
+  --shadow-card: 6px 6px 0 rgba(27, 42, 74, 0.12);
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}

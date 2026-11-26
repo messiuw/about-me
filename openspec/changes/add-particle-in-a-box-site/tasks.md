@@ -14,7 +14,7 @@
 ## 3. Inhalte und Styles
 
 - [x] 3.1 `src/content/profile.ts` und `career.ts` mit Typen und den fünf Stationen wortgleich aus `Box.dc.html`; Platzhalter vorerst stehen lassen; `npm run check` grün
-- [ ] 3.2 `src/styles/tokens.css` (D5) und `global.css` (Reset, Millimeterpapier-Hintergrund, Fokusring); Fonts über `@fontsource/space-grotesk` und `@fontsource/ibm-plex-mono` einbinden; im Dev-Server werden beide Fonts von localhost geladen (Netzwerk-Tab)
+- [x] 3.2 `src/styles/tokens.css` (D5) und `global.css` (Reset, Millimeterpapier-Hintergrund, Fokusring); Fonts über `@fontsource/space-grotesk` und `@fontsource/ibm-plex-mono` einbinden; im Dev-Server werden beide Fonts von localhost geladen (Netzwerk-Tab)
 
 ## 4. Seitenrahmen (site-layout)
 
