@@ -17,8 +17,8 @@ export const careerStations: readonly CareerStation[] = [
   {
     tag: 'Promotion',
     period: '2013 – 2017',
-    title: 'Dr. rer. nat. in Theoretischer Chemie',
-    text: 'Promotion in Theoretischer Chemie an der Goethe-Universität Frankfurt, Thema: [Titel der Dissertation]. Wissenschaftliches Arbeiten mit mathematischen Modellen – abstrahieren, formalisieren, überprüfen.',
+    title: 'Dr. phil. nat. in Theoretischer Chemie',
+    text: 'Promotion in Theoretischer Chemie an der Goethe-Universität Frankfurt, Thema: Molecular-Level Approaches to Photosensitive Nanostructured Materials: High-Dimensional Quantum Dynamics and Kinetic Monte Carlo Simulations. Wissenschaftliches Arbeiten mit mathematischen Modellen – abstrahieren, formalisieren, überprüfen.',
   },
   {
     tag: '2017–2022',
