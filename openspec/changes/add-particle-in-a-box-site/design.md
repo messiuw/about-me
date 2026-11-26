@@ -132,6 +132,8 @@ http://{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
 	header @unhashed Cache-Control "no-cache"
 	handle_errors {
 		import security_headers
+		header Cache-Control "no-cache"
+		encode zstd gzip
 		rewrite * /404.html
 		file_server
 	}
