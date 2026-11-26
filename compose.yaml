@@ -1,0 +1,18 @@
+services:
+  web:
+    image: ghcr.io/messiuw/about-me:${IMAGE_TAG:?IMAGE_TAG must be set, e.g. IMAGE_TAG=1.0.0}
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?SITE_DOMAIN must be set}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL must be set}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

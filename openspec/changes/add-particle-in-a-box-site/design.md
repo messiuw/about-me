@@ -105,10 +105,7 @@ Caddyfile (Kern):
 	email {$ACME_EMAIL}
 }
 
-{$SITE_DOMAIN} {
-	root * /srv
-	encode zstd gzip
-	file_server
+(security_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
@@ -117,20 +114,34 @@ Caddyfile (Kern):
 		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
 		-Server
 	}
+}
+
+http://{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
+	import security_headers
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+{$SITE_DOMAIN} {
+	root * /srv
+	encode zstd gzip
+	file_server
+	import security_headers
 	@hashed path /_astro/*
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
 	handle_errors {
+		import security_headers
 		rewrite * /404.html
 		file_server
 	}
 }
 
 www.{$SITE_DOMAIN} {
+	import security_headers
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
 ```
 
-`compose.yaml` (Produktion): ein Service `web` mit `image: ghcr.io/messiuw/about-me:${IMAGE_TAG:?IMAGE_TAG must be set}`, Ports 80, 443, 443/udp, `env_file: .env`, `restart: unless-stopped`, Named Volumes `caddy_data` (Zertifikate) und `caddy_config`. Kein `build:`; das Fehlen von `IMAGE_TAG` bricht sofort ab, statt still `latest` zu ziehen.
+`compose.yaml` (Produktion): ein Service `web` mit `image: ghcr.io/messiuw/about-me:${IMAGE_TAG:?IMAGE_TAG must be set}`, Ports 80, 443, 443/udp, `environment` mit `SITE_DOMAIN: ${SITE_DOMAIN:?…}` und `ACME_EMAIL: ${ACME_EMAIL:?…}` (aus `.env`, fehlende Werte brechen ab), `restart: unless-stopped`, Named Volumes `caddy_data` (Zertifikate) und `caddy_config`. Kein `build:`; das Fehlen von `IMAGE_TAG` bricht sofort ab, statt still `latest` zu ziehen.
 
 `compose.dev.yaml` (lokal): Override mit `build: .` und `image: about-me:dev`, damit `docker compose -f compose.yaml -f compose.dev.yaml up --build` ohne Registry funktioniert.
 - *Alternative nginx + certbot*: zwei Komponenten und Zertifikatserneuerung von Hand verdrahtet; Caddy erledigt HTTPS selbst.

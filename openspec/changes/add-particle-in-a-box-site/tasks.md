@@ -34,7 +34,7 @@
 
 ## 6. Container und Caddy (site-hosting)
 
-- [ ] 6.1 `Dockerfile` (Multi-Stage, gepinnte Versionen), `.dockerignore`, `Caddyfile` (D9), `compose.yaml` (Image aus GHCR, `IMAGE_TAG` Pflicht), `compose.dev.yaml` (`build: .`), `.env.example` mit `SITE_DOMAIN`, `ACME_EMAIL`, `IMAGE_TAG`; `docker compose config` ist gültig, ohne `IMAGE_TAG` bricht es mit klarer Meldung ab, und `docker build --platform linux/amd64 .` läuft durch
+- [x] 6.1 `Dockerfile` (Multi-Stage, gepinnte Versionen), `.dockerignore`, `Caddyfile` (D9), `compose.yaml` (Image aus GHCR, `IMAGE_TAG` Pflicht), `compose.dev.yaml` (`build: .`), `.env.example` mit `SITE_DOMAIN`, `ACME_EMAIL`, `IMAGE_TAG`; `docker compose config` ist gültig, ohne `IMAGE_TAG` bricht es mit klarer Meldung ab, und `docker build --platform linux/amd64 .` läuft durch
 - [ ] 6.2 Astro so konfigurieren, dass keine Inline-Skripte/-Styles entstehen (oder CSP-Hashes nutzen); lokal mit `SITE_DOMAIN=localhost` starten und prüfen: Niveau-Auswahl funktioniert, Konsole ohne CSP-Verletzung
 - [ ] 6.3 Lokal per `curl -kI` prüfen: Security-Header gesetzt, kein `Server`-Header, `/_astro/*` mit `immutable`-Cache, gzip-Antwort, `/irgendwas` liefert 404-Seite mit Status 404
 - [ ] 6.4 `npm run check:placeholders` (D12): Skript durchsucht `dist/` nach Platzhaltern, gibt Funde mit Datei aus und endet mit Exit-Code ≠ 0; Vitest-Test mit Fixture-Verzeichnis deckt „Platzhalter gefunden“ und „keine Platzhalter“ ab; gegen den aktuellen Build schlägt es mit den drei Platzhaltern fehl

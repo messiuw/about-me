@@ -1,0 +1,6 @@
+# Local override: docker compose -f compose.yaml -f compose.dev.yaml up --build
+# Run with SITE_DOMAIN=localhost, ACME_EMAIL and IMAGE_TAG=dev set (compose.yaml requires IMAGE_TAG).
+services:
+  web:
+    build: .
+    image: about-me:dev
