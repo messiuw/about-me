@@ -68,6 +68,7 @@ describe('wavePoints', () => {
       Math.abs(point.y - baseline) > Math.abs(best.y - baseline) ? point : best,
     );
     expect(extremum.x).toBe(250);
+    expect(extremum.y).toBeCloseTo(464.8, 6);
   });
 
   it.each(LEVELS)('has n - 1 interior zero crossings for n = %i', (n) => {
@@ -85,9 +86,7 @@ describe('subscript', () => {
 
 describe('labels', () => {
   it('omits the prefactor in the wavefunction for n = 1', () => {
-    const label = wavefunctionLabel(1);
-    expect(label).toContain('sin(πx/L)');
-    expect(label).not.toContain('1π');
+    expect(wavefunctionLabel(1)).toBe('ψ₁(x) = √(2/L) · sin(πx/L)');
   });
 
   it('formats the wavefunction for n > 1', () => {
