@@ -175,7 +175,7 @@ Die Ressourcen-Direktiven der CSP (`default-src`, `script-src`, `style-src`, `fo
 
 ### D11: CI und Release als zwei Workflows
 - `ci.yml` – Push/PR gegen `main`: `npm ci` → `lint` → `check` (`astro check`) → `test` → `build` → `docker build` für `linux/amd64` ohne Push.
-- `release.yml` – Push eines Tags `v[0-9]+.[0-9]+.[0-9]+`: dieselben Schritte wie CI, zusätzlich `check:placeholders`, dann `docker/login-action` (ghcr.io, `GITHUB_TOKEN`), `docker/metadata-action` (Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`; OCI-Labels inkl. `org.opencontainers.image.source`) und `docker/build-push-action` mit `platforms: linux/amd64` und `push: true`. Berechtigungen nur `contents: read`, `packages: write`.
+- `release.yml` – Push eines Tags `v[0-9]+.[0-9]+.[0-9]+`: dieselben Schritte wie CI, dann `docker/login-action` (ghcr.io, `GITHUB_TOKEN`), `docker/metadata-action` (Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`; OCI-Labels inkl. `org.opencontainers.image.source`) und `docker/build-push-action` mit `platforms: linux/amd64` und `push: true`. Berechtigungen nur `contents: read`, `packages: write`.
 
 Die gemeinsamen Schritte (Node-Setup, Install, Lint, Check, Test, Build) liegen in einem wiederverwendbaren Workflow (`workflow_call`), den beide aufrufen – keine Duplikation.
 
@@ -183,10 +183,10 @@ Das Label `org.opencontainers.image.source` verknüpft das Paket mit dem Reposit
 - *Alternative GitHub Release als Auslöser*: zusätzlicher manueller Schritt ohne Mehrwert; der Tag trägt die Version bereits.
 - *Alternative Version aus `package.json`*: zwei Quellen für die Version; der Tag ist die einzige.
 
-### D12: Platzhalter-Prüfung im Release
-Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt sie selbst), daher läuft die Prüfung nicht in `ci.yml` – sie wäre sonst dauerhaft rot. `npm run check:placeholders` ist ein kleines Node-Skript, das die Textinhalte in `dist/` nach `\[[A-ZÄÖÜa-zäöüß -]+\]` durchsucht, Funde mit Datei, Zeile und Kontext ausgibt und mit Exit-Code ≠ 0 endet. `release.yml` ruft es vor dem Image-Build auf: Ein Image mit Platzhaltern kann so nicht nach GHCR gelangen.
+### D12: Keine automatische Platzhalter-Prüfung
+Die drei Platzhalter (`[GITHUB-URL]`, `[MAIL-ADRESSE]`, `[Titel der Dissertation]`) ersetzt der Betreiber einmalig vor dem ersten Release; danach kommen keine neuen hinzu. Das README listet die Stellen (7.3).
+- *Alternative Skript `check:placeholders` im Release* (umgesetzt und wieder entfernt): eigener Code samt Tests und Fehlalarm-Ausnahmen für eine einmalige, überschaubare manuelle Aufgabe.
 - *Alternative im Dockerfile*: würde auch den Docker-Build in `ci.yml` rot machen.
-- *Alternative nur als README-Schritt*: verlässt sich auf Disziplin; im Release ist es erzwungen.
 
 ### D13: CSP für Inline-Code über Astros `security.csp`
 Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-Skript) immer inline. `security.csp` berechnet beim Build sha256-Hashes aller Inline-Skripte und -Styles und schreibt sie zusammen mit den konfigurierten Direktiven (`default-src 'self'`, `img-src 'self' data:`, `font-src 'self'`, `script-src`/`style-src 'self'` + Hashes) als `<meta http-equiv>` in jede Seite. Weil Browser bei zwei Policies die Schnittmenge erzwingen, enthält der Caddy-Header (D9) nur Direktiven ohne Ressourcenbezug bzw. solche, die im `<meta>` nicht wirken (`frame-ancestors`, `base-uri`, `form-action`). `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0` halten den übrigen Inline-Anteil klein.
@@ -199,7 +199,6 @@ Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-S
 - [Astro inlined kleine Skripte/Styles → CSP blockiert sie] → `security.csp` mit Hashes im `<meta>`, Caddy-Header ohne Ressourcen-Direktiven (D13); Szenario „Keine CSP-Verletzung“ manuell prüfen.
 - [React-Runtime (~45 kB gz) für eine kleine Insel] → bewusst akzeptiert für Lesbarkeit und Testbarkeit; Wechsel auf Preact (`@astrojs/preact`) wäre ohne Komponentenumbau möglich.
 - [Ohne JS nur n = 1 sichtbar] → akzeptiert; Kerninformation und Kontaktlinks bleiben erreichbar.
-- [Platzhalter-Regex trifft legitimen Text in eckigen Klammern] → Regex auf HTML-Text und Attributwerte anwenden (nötig für die href-Platzhalter); ausführbare Inline-Skripte und -Styles sowie JS- und CSS-Dateien werden nicht durchsucht; bei Fehlalarm gezielt anpassen.
 - [Rate-Limits von Let's Encrypt bei wiederholtem Neuaufsetzen] → `caddy_data` als persistentes Volume; erste Tests ggf. mit Staging-CA (`acme_ca`).
 - [Erster Push in ein noch nicht existierendes privates Paket scheitert an fehlenden Rechten] → Paket entsteht beim ersten Release; falls GitHub den Push verweigert, im Paket unter „Manage Actions access“ das Repository mit Schreibrecht eintragen (im README beschrieben).
 - [PAT auf dem VPS läuft ab] → Fine-grained/Classic Token nur mit `read:packages` und Ablaufdatum; Erneuerung im README beschrieben. Laufende Container sind davon nicht betroffen, nur der nächste Pull.

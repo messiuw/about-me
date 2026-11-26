@@ -37,11 +37,11 @@
 - [x] 6.1 `Dockerfile` (Multi-Stage, gepinnte Versionen), `.dockerignore`, `Caddyfile` (D9), `compose.yaml` (Image aus GHCR, `IMAGE_TAG` Pflicht), `compose.dev.yaml` (`build: .`), `.env.example` mit `SITE_DOMAIN`, `ACME_EMAIL`, `IMAGE_TAG`; `docker compose config` ist gültig, ohne `IMAGE_TAG` bricht es mit klarer Meldung ab, und `docker build --platform linux/amd64 .` läuft durch
 - [x] 6.2 CSP nach D13: `security.csp` in `astro.config.mjs` mit den Direktiven aus D13, Caddy-CSP auf `frame-ancestors`/`base-uri`/`form-action` reduzieren, eigene Integration `externalize-inline` entfernen; gebautes `dist/index.html` enthält `<meta http-equiv="content-security-policy">` mit Hashes und ohne `'unsafe-inline'`; lokal mit `SITE_DOMAIN=localhost` prüfen: Niveau-Auswahl funktioniert, Konsole ohne CSP-Verletzung
 - [x] 6.3 Lokal per `curl -kI` prüfen: Security-Header gesetzt, kein `Server`-Header, `/_astro/*` mit `immutable`-Cache, gzip-Antwort, `/irgendwas` liefert 404-Seite mit Status 404
-- [x] 6.4 `npm run check:placeholders` (D12): Skript durchsucht `dist/` nach Platzhaltern, gibt Funde mit Datei aus und endet mit Exit-Code ≠ 0; Vitest-Test mit Fixture-Verzeichnis deckt „Platzhalter gefunden“ und „keine Platzhalter“ ab; gegen den aktuellen Build schlägt es mit den drei Platzhaltern fehl
+- [ ] 6.4 Platzhalter-Prüfung entfällt (D12): `scripts/` (Skript und Tests), npm-Script `check:placeholders` und die nur dafür nötige devDependency `@types/node` entfernen; `npm run check`, `lint`, `test` grün
 ## 7. CI und Release
 
 - [ ] 7.1 Wiederverwendbarer Workflow (`workflow_call`) mit Node-Setup, `npm ci`, `lint`, `check`, `test`, `build`; `ci.yml` ruft ihn auf Push/PR gegen `main` auf und baut danach das Image für `linux/amd64` ohne Push; nach dem Push des Branches ist der Lauf trotz Platzhaltern grün
-- [ ] 7.2 `release.yml` (D11/D12) auf Tags `v[0-9]+.[0-9]+.[0-9]+`: gemeinsamer Workflow, `check:placeholders`, Login bei ghcr.io mit `GITHUB_TOKEN`, Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`, OCI-Labels, Push für `linux/amd64`; Berechtigungen nur `contents: read`, `packages: write`; `actionlint` meldet keine Fehler. Echter Lauf erst nach Ersetzen der Platzhalter (Betreiber)
+- [ ] 7.2 `release.yml` (D11/D12) auf Tags `v[0-9]+.[0-9]+.[0-9]+`: gemeinsamer Workflow, Login bei ghcr.io mit `GITHUB_TOKEN`, Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`, OCI-Labels, Push für `linux/amd64`; Berechtigungen nur `contents: read`, `packages: write`; `actionlint` meldet keine Fehler. Echter Lauf erst nach Ersetzen der Platzhalter (Betreiber)
 - [ ] 7.3 README: Entwicklung, lokaler Container (`compose.dev.yaml`), Release (Tag setzen, Platzhalter vorher ersetzen, ggf. „Manage Actions access“ des Pakets), Deployment auf dem VPS (DNS, Firewall, PAT mit `read:packages`, `docker login ghcr.io`, `.env`, `docker compose pull && docker compose up -d`), Update, Rollback, PAT-Erneuerung; Liste, welche Platzhalter wo stehen; Befehle im README entsprechen den getesteten
 
 ## 8. Integration
@@ -50,7 +50,7 @@
 
 ## Workflow follow-up
 
-- Betreiber: Platzhalter, Domain, Favicon/OG-Bild und Lizenz einpflegen; `npm run check:placeholders` ist grün.
+- Betreiber: Platzhalter, Domain, Favicon/OG-Bild und Lizenz einpflegen.
 - Betreiber: erstes Release mit Tag `v1.0.0` auf `main`; Paket `ghcr.io/messiuw/about-me` ist privat und enthält `1.0.0`, `1.0`, `latest`.
 - Betreiber: Deployment auf dem VPS nach README; Szenarien aus `specs/site-hosting` gegen die echte Domain prüfen (HTTPS, HTTP- und www-Weiterleitung, Header, Zertifikat übersteht `docker compose up -d`, Update und Rollback per `IMAGE_TAG`).
 - Reviewer-Durchlauf vor dem ersten PR.

@@ -14,16 +14,11 @@ Die Website SHALL als ein einzelnes Container-Image für `linux/amd64` ausgelief
 - **THEN** liefert genau ein Container die Website aus, ohne dass im Container Node installiert ist
 
 ### Requirement: Versioniertes Release per Git-Tag
-Ein Git-Tag der Form `v<MAJOR>.<MINOR>.<PATCH>` SHALL ein Release auslösen, das das Image in das private Paket `ghcr.io/messiuw/about-me` pusht, mit den Tags `<MAJOR>.<MINOR>.<PATCH>`, `<MAJOR>.<MINOR>` und `latest`. Ein Release MUST nur entstehen, wenn alle Prüfungen der CI und die Platzhalter-Prüfung bestehen.
+Ein Git-Tag der Form `v<MAJOR>.<MINOR>.<PATCH>` SHALL ein Release auslösen, das das Image in das private Paket `ghcr.io/messiuw/about-me` pusht, mit den Tags `<MAJOR>.<MINOR>.<PATCH>`, `<MAJOR>.<MINOR>` und `latest`. Ein Release MUST nur entstehen, wenn alle Prüfungen der CI bestehen.
 
 #### Scenario: Erfolgreiches Release
 - **WHEN** der Tag `v1.2.3` gepusht wird und alle Prüfungen bestehen
 - **THEN** liegen in GHCR die Image-Tags `1.2.3`, `1.2` und `latest`, die auf dasselbe Image zeigen
-
-#### Scenario: Release mit Platzhaltern
-- **GIVEN** im Inhalt steht noch `[MAIL-ADRESSE]`
-- **WHEN** der Tag `v1.0.0` gepusht wird
-- **THEN** bricht das Release ab und es wird kein Image gepusht
 
 #### Scenario: Release mit fehlschlagenden Tests
 - **WHEN** ein Versions-Tag gepusht wird und ein Test fehlschlägt

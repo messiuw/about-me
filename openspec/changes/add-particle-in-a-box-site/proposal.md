@@ -14,7 +14,7 @@ Es gibt noch keine persönliche Website. Das Design „Teilchen im Kasten“ (De
 - Auslieferung über ein Multi-Stage-Docker-Image (Node-Build → `caddy:2-alpine`), `compose.yaml`, Caddyfile mit automatischem HTTPS, `www`-Weiterleitung und Security-Headern.
 - CI mit Lint, Typecheck, Tests, Build und Docker-Build (ohne Push).
 - Releases per Git-Tag `v<MAJOR>.<MINOR>.<PATCH>`: Ein eigener Workflow baut das Image für `linux/amd64` und pusht es in das private GHCR-Paket `ghcr.io/messiuw/about-me`. Der VPS pullt eine fest eingestellte Version; er braucht weder Quellcode noch Build-Werkzeuge.
-- Noch unbekannte Angaben stehen als Platzhalter im Inhalt und werden vom Betreiber selbst gepflegt; die Platzhalter-Prüfung im Release verhindert, dass ein Image mit Platzhaltern entsteht.
+- Noch unbekannte Angaben stehen als Platzhalter im Inhalt und werden vom Betreiber vor dem ersten Release selbst ersetzt; das README listet, wo sie stehen.
 - Der „Login“-Link aus dem Design wird ein Easter-Egg: Er führt auf das offizielle Musikvideo „Never Gonna Give You Up“ auf YouTube (Rickroll). Es gibt keinen echten Login.
 - Bewusst weggelassen: die Akzentfarben-Auswahl des Canvas (Akzent ist ein fester Token).
 
