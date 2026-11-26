@@ -40,7 +40,7 @@
 - [x] 6.4 Platzhalter-Prüfung entfällt (D12): `scripts/` (Skript und Tests), npm-Script `check:placeholders` und die nur dafür nötige devDependency `@types/node` entfernen; `npm run check`, `lint`, `test` grün
 ## 7. CI und Release
 
-- [ ] 7.1 Wiederverwendbarer Workflow (`workflow_call`) mit Node-Setup, `npm ci`, `lint`, `check`, `test`, `build`; `ci.yml` ruft ihn auf Push/PR gegen `main` auf und baut danach das Image für `linux/amd64` ohne Push; nach dem Push des Branches ist der Lauf trotz Platzhaltern grün
+- [x] 7.1 Wiederverwendbarer Workflow (`workflow_call`) mit Node-Setup, `npm ci`, `lint`, `check`, `test`, `build`; `ci.yml` ruft ihn auf Push/PR gegen `main` auf und baut danach das Image für `linux/amd64` ohne Push; nach dem Push des Branches ist der Lauf trotz Platzhaltern grün
 - [ ] 7.2 `release.yml` (D11/D12) auf Tags `v[0-9]+.[0-9]+.[0-9]+`: gemeinsamer Workflow, Login bei ghcr.io mit `GITHUB_TOKEN`, Tags `{{version}}`, `{{major}}.{{minor}}`, `latest`, OCI-Labels, Push für `linux/amd64`; Berechtigungen nur `contents: read`, `packages: write`; `actionlint` meldet keine Fehler. Echter Lauf erst nach Ersetzen der Platzhalter (Betreiber)
 - [ ] 7.3 README: Entwicklung, lokaler Container (`compose.dev.yaml`), Release (Tag setzen, Platzhalter vorher ersetzen, ggf. „Manage Actions access“ des Pakets), Deployment auf dem VPS (DNS, Firewall, PAT mit `read:packages`, `docker login ghcr.io`, `.env`, `docker compose pull && docker compose up -d`), Update, Rollback, PAT-Erneuerung; Liste, welche Platzhalter wo stehen; Befehle im README entsprechen den getesteten
 
