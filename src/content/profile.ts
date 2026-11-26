@@ -3,6 +3,15 @@ export interface FooterLink {
   readonly href: string;
 }
 
+export interface NotFoundContent {
+  readonly pageTitle: string;
+  readonly pageDescription: string;
+  readonly formulaLine: string;
+  readonly heading: string;
+  readonly text: string;
+  readonly homeLinkLabel: string;
+}
+
 export interface Profile {
   readonly pageTitle: string;
   readonly pageDescription: string;
@@ -11,6 +20,7 @@ export interface Profile {
   readonly subtitle: string;
   readonly links: readonly FooterLink[];
   readonly loginLink: string;
+  readonly notFound: NotFoundContent;
 }
 
 export const profile: Profile = {
@@ -29,4 +39,13 @@ export const profile: Profile = {
     },
   ],
   loginLink: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  notFound: {
+    pageTitle: 'Seite nicht gefunden – Matthias',
+    pageDescription:
+      'Diese Seite existiert nicht. Zurück zur Startseite von Matthias.',
+    formulaLine: 'ψ(x) = 0 außerhalb des Kastens',
+    heading: 'Seite nicht gefunden',
+    text: 'Unter dieser Adresse gibt es nichts zu sehen.',
+    homeLinkLabel: 'Zur Startseite',
+  },
 };
