@@ -34,6 +34,7 @@ Diagramm, Panel und Buttons teilen den Zustand „gewähltes Niveau“, daher ei
 ```
 src/
 ├─ content/      profile.ts, career.ts          – typisierte Daten
+├─ integrations/ externalize-inline.ts          – Build-Hook: Inline-Code auslagern (D13)
 ├─ lib/          particleInBox.ts (+ test)      – reine Funktionen
 ├─ styles/       tokens.css, global.css
 ├─ layouts/      BaseLayout.astro               – <html lang="de">, Meta, Fonts, Hintergrund
@@ -166,9 +167,15 @@ Platzhalter bleiben während der Entwicklung bewusst im Inhalt (Betreiber pflegt
 - *Alternative im Dockerfile*: würde auch den Docker-Build in `ci.yml` rot machen.
 - *Alternative nur als README-Schritt*: verlässt sich auf Disziplin; im Release ist es erzwungen.
 
+### D13: Inline-Skripte und -Styles nach dem Build auslagern
+Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-Skript) immer inline; dafür gibt es keine Option. Die eingebaute CSP-Unterstützung (`security.csp`) schreibt die Hashes nur in ein `<meta http-equiv>`; als HTTP-Header gibt Astro sie nur über Adapter mit `staticHeaders` aus. Zusammen mit dem Caddy-Header `script-src 'self'` (D9) gelten beide Policies – die Inline-Skripte blieben blockiert. Deshalb setzt der Build `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0`, und die Integration `src/integrations/externalize-inline.ts` lagert im Hook `astro:build:done` jedes attributlose Inline-`<script>`/`<style>` in `_astro/inline.<hash>.js|css` aus (Inhalts-Hash im Namen → nach D9 immutable cachebar; Reihenfolge bleibt, Skripte bleiben klassisch und synchron). Verbleibt danach Inline-Code (`<script>` ohne `src`, `<style>`, `style=`-Attribut, `on…=`-Handler), bricht der Build ab.
+- *Alternative `security.csp`*: Hashes nur per `<meta>`, durch den Header aus D9 wirkungslos.
+- *Alternative Hashes im Caddyfile*: ändern sich mit jedem Astro-Update/Build und müssten synchron gepflegt werden.
+- *Alternative `'unsafe-inline'`*: schwächt die CSP.
+
 ## Risks / Trade-offs
 
-- [Astro inlined kleine Skripte/Styles → CSP blockiert sie] → `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0` setzen bzw. Astros CSP-Hash-Unterstützung nutzen; Szenario „Keine CSP-Verletzung“ manuell prüfen.
+- [Astro inlined kleine Skripte/Styles → CSP blockiert sie] → `build.inlineStylesheets: 'never'` und `vite.build.assetsInlineLimit: 0` setzen und das Island-Bootstrap per Build-Hook auslagern (D13); Szenario „Keine CSP-Verletzung“ manuell prüfen.
 - [React-Runtime (~45 kB gz) für eine kleine Insel] → bewusst akzeptiert für Lesbarkeit und Testbarkeit; Wechsel auf Preact (`@astrojs/preact`) wäre ohne Komponentenumbau möglich.
 - [Ohne JS nur n = 1 sichtbar] → akzeptiert; Kerninformation und Kontaktlinks bleiben erreichbar.
 - [Platzhalter-Regex trifft legitimen Text in eckigen Klammern] → Regex nur auf sichtbare Textknoten anwenden; bei Fehlalarm gezielt anpassen.
