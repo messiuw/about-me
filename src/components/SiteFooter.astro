@@ -1,0 +1,35 @@
+---
+import { profile } from '../content/profile';
+---
+
+<footer class="site-footer">
+  {profile.links.map((link) => (
+    <a href={link.href}>{link.label}</a>
+  ))}
+  <a class="login" href={profile.loginLink}>
+    Login
+  </a>
+</footer>
+
+<style>
+  .site-footer {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    border-top: 1.5px solid var(--color-ink);
+    padding-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  .login {
+    margin-left: auto;
+    color: var(--color-ink-muted);
+  }
+
+  .login:hover {
+    color: var(--color-accent);
+  }
+</style>
