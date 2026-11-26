@@ -9,7 +9,7 @@
 ## 2. Physik- und Geometriefunktionen
 
 - [x] 2.1 `src/lib/particleInBox.ts` mit Konstanten und `energyFactor`, `nodeCount`, `levelY`, `wavePoints`, `subscript`, `wavefunctionLabel`, `energyLabel` (D4) implementieren; `RangeError` für ungültiges `n`
-- [ ] 2.2 `particleInBox.test.ts`: `levelY(1..5)` = 482.8/431.2/345.2/224.8/70.0, `wavePoints` mit 121 Punkten, Endpunkte auf der Grundlinie, Extremum n = 1 bei x = 250, Knotenzahl n − 1, `subscript(12)`, Formel n = 1 ohne Vorfaktor, `RangeError` für 0/−1/1.5; `npm test` grün
+- [x] 2.2 `particleInBox.test.ts`: `levelY(1..5)` = 482.8/431.2/345.2/224.8/70.0, `wavePoints` mit 121 Punkten, Endpunkte auf der Grundlinie, Extremum n = 1 bei x = 250, Knotenzahl n − 1, `subscript(12)`, Formel n = 1 ohne Vorfaktor, `RangeError` für 0/−1/1.5; `npm test` grün
 
 ## 3. Inhalte und Styles
 
