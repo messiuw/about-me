@@ -132,6 +132,10 @@ http://{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
 	header @unhashed Cache-Control "no-cache"
 	handle_errors {
 		import security_headers
+		request_header -If-None-Match
+		request_header -If-Modified-Since
+		request_header -If-Match
+		request_header -If-Unmodified-Since
 		header Cache-Control "no-cache"
 		encode zstd gzip
 		rewrite * /404.html
