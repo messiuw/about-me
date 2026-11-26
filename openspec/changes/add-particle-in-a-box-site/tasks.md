@@ -26,7 +26,7 @@
 ## 5. Career Explorer (career-explorer)
 
 - [x] 5.1 `EnergyLevel.tsx` + `EnergyDiagram.tsx`: SVG mit Kasten, Wänden, Achsenbeschriftung, Niveaus aus `particleInBox`; Hit-Flächen 44 SVG-Einheiten hoch, `aria-hidden`, nicht fokussierbar; SVG mit `role="img"` und `aria-label`
-- [ ] 5.2 `LevelPanel.tsx`: gestapelte Panels (D6) mit Zeitraum, `energyLabel`, „n = {n} · {tag}“, `wavefunctionLabel`, Titel, Text; `aria-live="polite"`
+- [x] 5.2 `LevelPanel.tsx`: gestapelte Panels (D6) mit Zeitraum, `energyLabel`, „n = {n} · {tag}“, `wavefunctionLabel`, Titel, Text; `aria-live="polite"`
 - [ ] 5.3 `LevelSelector.tsx`: Button-Gruppe „ZUSTAND WÄHLEN“ mit `aria-pressed`, min. 44 px Höhe, sichtbarer `:focus-visible`-Ring
 - [ ] 5.4 `CareerExplorer.tsx` als einziger Zustandsbesitzer (Start n = 1), in `index.astro` mit `client:load` einbinden; Layout wie Artboard (Diagramm `flex: 1 1 460px`, Panel `flex: 1 1 360px`)
 - [ ] 5.5 `CareerExplorer.test.tsx`: Startzustand n = 1; Klick auf „n=4 2022–2025“ zeigt „Senior Software Ingenieur“ und „E₄ = 16 E₁ · 3 Knoten“, nur dieser Button gedrückt; Klick auf Hit-Fläche n = 2 wählt Promotion; erneuter Klick behält Auswahl; Tastatur (Enter/Space) wählt; `npm test` grün
