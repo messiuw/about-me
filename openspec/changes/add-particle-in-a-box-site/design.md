@@ -201,7 +201,7 @@ Astro rendert das Island-Bootstrap (`astro-island`-Style, Direktiv- und Island-S
 - [Ohne JS nur n = 1 sichtbar] → akzeptiert; Kerninformation und Kontaktlinks bleiben erreichbar.
 - [Rate-Limits von Let's Encrypt bei wiederholtem Neuaufsetzen] → `caddy_data` als persistentes Volume; erste Tests ggf. mit Staging-CA (`acme_ca`).
 - [Erster Push in ein noch nicht existierendes privates Paket scheitert an fehlenden Rechten] → Paket entsteht beim ersten Release; falls GitHub den Push verweigert, im Paket unter „Manage Actions access“ das Repository mit Schreibrecht eintragen (im README beschrieben).
-- [PAT auf dem VPS läuft ab] → Fine-grained/Classic Token nur mit `read:packages` und Ablaufdatum; Erneuerung im README beschrieben. Laufende Container sind davon nicht betroffen, nur der nächste Pull.
+- [PAT auf dem VPS läuft ab] → Classic PAT mit `read:packages` und Ablaufdatum; Erneuerung im README beschrieben. Laufende Container sind davon nicht betroffen, nur der nächste Pull.
 - [Tag auf falschem Commit] → Tags nur von `main` setzen; ein fehlerhaftes Release wird nicht überschrieben, sondern durch eine neue Patch-Version ersetzt.
 
 ## Migration Plan
