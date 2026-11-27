@@ -28,7 +28,7 @@ export const profile: Profile = {
   pageDescription:
     'Matthias – Softwareentwickler, Dr. phil. nat. in theoretischer Chemie. Sein Werdegang als Energieniveaus eines Teilchens im Kasten.',
   formulaLine: 'Ĥψₙ = Eₙψₙ · Eₙ = n²h² / 8mL²',
-  name: 'Matthias',
+  name: 'Matthias Polkehn',
   subtitle: 'Softwareentwickler · Dr. phil. nat. in theoretischer Chemie',
   links: [
     { label: 'GitHub', href: 'https://github.com/messiuw' },

@@ -30,12 +30,12 @@ export const careerStations: readonly CareerStation[] = [
     tag: '2022–2025',
     period: '2022 – 2025',
     title: 'Senior Software Ingenieur',
-    text: 'Full-Stack-Entwicklung für das bankfachliche Umfeld: Online-Banking, Brokerage sowie Kunden- und Beraterprozesse, unter anderem papierlose Antragsstrecken und Echtzeitzahlungen. Von der Anforderung über Umsetzungskonzept und Aufwandsschätzung bis zu Tests, Code Reviews und Auslieferung – dazu Einarbeitung neuer Kollegen und Mitarbeit in der Frontend-Community. Technik: Java, Spring, Angular.',
+    text: 'Full-Stack-Entwicklung für das bankfachliche Umfeld: Online-Banking, Brokerage sowie Kunden- und Beraterprozesse, unter anderem papierlose Antragsstrecken und Echtzeitzahlungen. Von der Anforderung über Umsetzungskonzept und Aufwandsschätzung bis zu Tests, Code Reviews und Auslieferung – dazu Einarbeitung neuer Kollegen und Mitarbeit in der Frontend-Community.',
   },
   {
     tag: 'seit 2025',
     period: 'seit 2025',
     title: 'Senior Software Entwickler',
-    text: 'Architektur und Weiterentwicklung der unternehmenseigenen KI-Plattform: Sprachmodelle werden kontrolliert an bestehende Fachanwendungen angebunden – mit Rechteprüfung, serverseitigen Zugriffskontrollen und unterbrechbaren Abläufen zwischen Server und Client. Dazu KI-gestützte Dokumentenverarbeitung mit OCR, Werkzeuge für Daten- und Reporting-Zugriff und ein konfigurierbares React-Dashboard. Technik: Java, Groovy, TypeScript, React, Angular, SQL.',
+    text: 'Architektur und Weiterentwicklung der unternehmenseigenen KI-Plattform: Sprachmodelle werden kontrolliert an bestehende Fachanwendungen angebunden – mit Rechteprüfung, serverseitigen Zugriffskontrollen und unterbrechbaren Abläufen zwischen Server und Client. Dazu KI-gestützte Dokumentenverarbeitung mit OCR, Werkzeuge für Daten- und Reporting-Zugriff und ein konfigurierbares React-Dashboard.',
   },
 ];
