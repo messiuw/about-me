@@ -139,3 +139,7 @@ Bestehende Container laufen weiter, nur neue Pulls schlagen bis dahin fehl.
 ## Sicherheit
 
 Die Content-Security-Policy ist aufgeteilt: Ressourcen-Direktiven stehen als `<meta>` in den HTML-Seiten (Astro, mit Hashes für Inline-Code), `frame-ancestors`, `base-uri` und `form-action` im Caddy-Header. Anfragen für fremde Hosts weist Caddy per `abort` ab.
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Ausgenommen sind die persönlichen Inhalte in `src/content/` (Name, Kontaktdaten, Werdegang) und das visuelle Design der Seite; daran behält der Urheber alle Rechte.

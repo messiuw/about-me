@@ -1,3 +1,6 @@
+// Personal content: not covered by the MIT license of this repository.
+// All rights reserved. See LICENSE.
+
 export type Level = number; // 1-based
 
 export interface CareerStation {

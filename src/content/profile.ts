@@ -1,3 +1,6 @@
+// Personal content: not covered by the MIT license of this repository.
+// All rights reserved. See LICENSE.
+
 export interface FooterLink {
   readonly label: string;
   readonly href: string;
