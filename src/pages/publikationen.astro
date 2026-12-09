@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { doiUrl, ownAuthorName, publications } from '../content/publications';
+
+const { dissertation, articles } = publications;
+---
+
+<BaseLayout
+  title={publications.pageTitle}
+  description={publications.pageDescription}
+>
+  <main class="publications">
+    <header>
+      <p class="formula">{publications.formulaLine}</p>
+      <h1>{publications.heading}</h1>
+      <a class="home" href="/">
+        {publications.homeLinkLabel}
+      </a>
+    </header>
+
+    <section class="dissertation" aria-labelledby="dissertation-heading">
+      <h2 id="dissertation-heading">{publications.dissertationHeading}</h2>
+      <p class="title">{dissertation.title}</p>
+      <p class="meta">
+        {dissertation.university}, {dissertation.year}
+      </p>
+      <a href={dissertation.url}>{dissertation.linkLabel}</a>
+    </section>
+
+    <section aria-labelledby="articles-heading">
+      <h2 id="articles-heading">{publications.articlesHeading}</h2>
+      <ol class="articles" role="list">
+        {articles.map((article) => (
+          <li>
+            <p class="authors">
+              {article.authors.map((author, index) => (
+                <>
+                  {index > 0 && ', '}
+                  {author === ownAuthorName ? (
+                    <strong>{author}</strong>
+                  ) : (
+                    author
+                  )}
+                </>
+              ))}
+            </p>
+            <p class="title">{article.title}</p>
+            <p class="meta">
+              {article.journal} {article.volume}, {article.pages} (
+              {article.year})
+            </p>
+            <a href={doiUrl(article.doi)}>DOI: {article.doi}</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .publications {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-ink-muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 0.5rem + 8vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  a {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .home {
+    margin-top: 16px;
+  }
+
+  .dissertation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+  }
+
+  .dissertation h2 {
+    margin-bottom: 8px;
+  }
+
+  .articles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .articles li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .authors,
+  .meta {
+    color: var(--color-ink-muted);
+  }
+</style>

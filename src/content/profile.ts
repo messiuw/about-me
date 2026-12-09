@@ -34,6 +34,7 @@ export const profile: Profile = {
   name: 'Matthias Polkehn',
   subtitle: 'Softwareentwickler · Dr. phil. nat. in theoretischer Chemie',
   links: [
+    { label: 'Publikationen', href: '/publikationen/' },
     { label: 'GitHub', href: 'https://github.com/messiuw' },
     { label: 'Mail', href: 'mailto:mpolkehn@gmx.net' },
     {

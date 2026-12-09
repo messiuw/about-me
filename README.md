@@ -1,6 +1,6 @@
 # about-me
 
-Persönliche Website als einzelne Seite: Der Werdegang wird als fünf Energieniveaus eines Teilchens im Kasten dargestellt. Die Seite ist statisch mit Astro gebaut und enthält eine interaktive React-Insel für Diagramm, Infopanel und Niveau-Auswahl.
+Persönliche Website mit dem Werdegang als Startseite und einer Publikationsseite (`/publikationen`): Der Werdegang wird als fünf Energieniveaus eines Teilchens im Kasten dargestellt. Die Seite ist statisch mit Astro gebaut und enthält eine interaktive React-Insel für Diagramm, Infopanel und Niveau-Auswahl.
 
 ## Voraussetzungen
 
@@ -142,4 +142,4 @@ Die Content-Security-Policy ist aufgeteilt: Ressourcen-Direktiven stehen als `<m
 
 ## Lizenz
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Ausgenommen sind die persönlichen Inhalte in `src/content/` (Name, Kontaktdaten, Werdegang) und das visuelle Design der Seite; daran behält der Urheber alle Rechte.
+Der Code steht unter der [MIT-Lizenz](LICENSE). Ausgenommen sind die persönlichen Inhalte in `src/content/` (Name, Kontaktdaten, Werdegang, Publikationen) und das visuelle Design der Seite; daran behält der Urheber alle Rechte.
