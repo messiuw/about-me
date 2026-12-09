@@ -14,7 +14,6 @@ describe('LevelPanel', () => {
     );
     expect(screen.getAllByTestId(/^panel-/)).toHaveLength(5);
     expect(screen.getByText('Senior Software Ingenieur')).toBeInTheDocument();
-    expect(screen.getByText('E₄ = 16 E₁ · 3 Knoten')).toBeInTheDocument();
     expect(screen.getByText('2022 – 2025')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: 'n = 4 · 2022–2025' }),

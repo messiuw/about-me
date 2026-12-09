@@ -25,11 +25,6 @@ export function energyFactor(n: number): number {
   return n * n;
 }
 
-export function nodeCount(n: number): number {
-  assertValidLevel(n);
-  return n - 1;
-}
-
 export function levelY(n: number): number {
   return BOX_FLOOR_Y - LEVEL_SPACING * energyFactor(n);
 }
@@ -66,8 +61,4 @@ export function wavefunctionLabel(n: number): string {
   assertValidLevel(n);
   const argument = n === 1 ? 'π' : `${n}π`;
   return `ψ${subscript(n)}(x) = √(2/L) · sin(${argument}x/L)`;
-}
-
-export function energyLabel(n: number): string {
-  return `E${subscript(n)} = ${energyFactor(n)} E₁ · ${nodeCount(n)} Knoten`;
 }

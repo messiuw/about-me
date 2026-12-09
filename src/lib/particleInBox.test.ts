@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   energyFactor,
-  energyLabel,
   levelY,
-  nodeCount,
   subscript,
   wavefunctionLabel,
   wavePoints,
@@ -37,13 +35,9 @@ describe('levelY', () => {
   });
 });
 
-describe('energyFactor and nodeCount', () => {
+describe('energyFactor', () => {
   it('returns n squared as energy factor', () => {
     expect(energyFactor(4)).toBe(16);
-  });
-
-  it.each(LEVELS)('returns n - 1 nodes for n = %i', (n) => {
-    expect(nodeCount(n)).toBe(n - 1);
   });
 });
 
@@ -74,7 +68,7 @@ describe('wavePoints', () => {
   it.each(LEVELS)('has n - 1 interior zero crossings for n = %i', (n) => {
     const baseline = levelY(n);
     const deviations = wavePoints(n).map((point) => point.y - baseline);
-    expect(countInteriorSignChanges(deviations)).toBe(nodeCount(n));
+    expect(countInteriorSignChanges(deviations)).toBe(n - 1);
   });
 });
 
@@ -92,20 +86,14 @@ describe('labels', () => {
   it('formats the wavefunction for n > 1', () => {
     expect(wavefunctionLabel(4)).toBe('ψ₄(x) = √(2/L) · sin(4πx/L)');
   });
-
-  it('formats the energy label', () => {
-    expect(energyLabel(4)).toBe('E₄ = 16 E₁ · 3 Knoten');
-  });
 });
 
 describe('invalid quantum numbers', () => {
   const functions = [
     ['energyFactor', energyFactor],
-    ['nodeCount', nodeCount],
     ['levelY', levelY],
     ['wavePoints', wavePoints],
     ['wavefunctionLabel', wavefunctionLabel],
-    ['energyLabel', energyLabel],
   ] as const;
 
   describe.each(functions)('%s', (_name, fn) => {

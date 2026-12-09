@@ -63,11 +63,11 @@ Das gewählte Niveau MUST im Diagramm und in der Auswahl in der Akzentfarbe herv
 - **THEN** sind Grundlinie, Wellenfunktion (dickerer Strich) und Beschriftung von n = 5 in Akzentfarbe, der Button n = 5 ist gefüllt, n = 1 bis 4 sind gedämpft
 
 ### Requirement: Infopanel
-Das Infopanel SHALL für das gewählte Niveau Zeitraum, Energie- und Knotenangabe, „n = {n} · {Kürzel}“, die Wellenfunktion als Formel, Titel und Beschreibungstext der Station zeigen.
+Das Infopanel SHALL für das gewählte Niveau Zeitraum, „n = {n} · {Kürzel}“, die Wellenfunktion als Formel, Titel und Beschreibungstext der Station zeigen.
 
 #### Scenario: Inhalt für n = 4
 - **WHEN** n = 4 gewählt ist
-- **THEN** zeigt das Panel „2022 – 2025“, „E₄ = 16 E₁ · 3 Knoten“, „n = 4 · 2022–2025“, „ψ₄(x) = √(2/L) · sin(4πx/L)“, „Senior Software Ingenieur“ und den zugehörigen Text
+- **THEN** zeigt das Panel „2022 – 2025“, „n = 4 · 2022–2025“, „ψ₄(x) = √(2/L) · sin(4πx/L)“, „Senior Software Ingenieur“ und den zugehörigen Text
 
 #### Scenario: Formel für n = 1
 - **WHEN** n = 1 gewählt ist

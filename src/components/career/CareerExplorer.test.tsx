@@ -62,7 +62,6 @@ describe('CareerExplorer', () => {
     const panel = screen.getByTestId('panel-4');
     expect(panel).not.toHaveAttribute('aria-hidden');
     expect(within(panel).getByText('Senior Software Ingenieur')).toBeVisible();
-    expect(within(panel).getByText('E₄ = 16 E₁ · 3 Knoten')).toBeVisible();
     expectDiagramSelected(4);
   });
 

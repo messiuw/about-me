@@ -1,4 +1,4 @@
-import { energyLabel, wavefunctionLabel } from '../../lib/particleInBox';
+import { wavefunctionLabel } from '../../lib/particleInBox';
 import type { CareerStation, Level } from '../../content/career';
 import styles from './LevelPanel.module.css';
 
@@ -23,7 +23,6 @@ export function LevelPanel({ stations, selectedLevel }: LevelPanelProps) {
             >
               <div className={styles.meta}>
                 <span>{station.period}</span>
-                <span>{energyLabel(level)}</span>
               </div>
               <h2 className={styles.heading}>
                 n = {level} · {station.tag}
