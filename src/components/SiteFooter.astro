@@ -1,10 +1,22 @@
 ---
 import { profile } from '../content/profile';
+
+const normalizePath = (path: string): string => path.replace(/\/+$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
+const isCurrentPage = (href: string): boolean =>
+  href.startsWith('/') &&
+  !href.startsWith('//') &&
+  normalizePath(href) === currentPath;
 ---
 
 <footer class="site-footer">
   {profile.links.map((link) => (
-    <a href={link.href}>{link.label}</a>
+    <a
+      href={link.href}
+      aria-current={isCurrentPage(link.href) ? 'page' : undefined}
+    >
+      {link.label}
+    </a>
   ))}
   <a class="login" href={profile.loginLink}>
     Login

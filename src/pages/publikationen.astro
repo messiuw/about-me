@@ -30,7 +30,7 @@ const { dissertation, articles } = publications;
 
     <section aria-labelledby="articles-heading">
       <h2 id="articles-heading">{publications.articlesHeading}</h2>
-      <ol class="articles">
+      <ol class="articles" role="list">
         {articles.map((article) => (
           <li>
             <p class="authors">
@@ -128,7 +128,7 @@ const { dissertation, articles } = publications;
   .articles {
     margin: 0;
     padding: 0;
-    list-style-position: inside;
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 24px;
