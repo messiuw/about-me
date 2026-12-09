@@ -15,6 +15,8 @@ export interface EnergyDiagramProps {
 
 const WALL_TOP_Y = 14;
 const WALL_BOTTOM_Y = 502;
+const AXIS_LABEL_BASELINE_Y = 520;
+const VIEW_BOX_HEIGHT = AXIS_LABEL_BASELINE_Y - WALL_TOP_Y;
 
 export function EnergyDiagram({
   levels,
@@ -27,7 +29,8 @@ export function EnergyDiagram({
   return (
     <svg
       className={styles.diagram}
-      viewBox="0 0 600 530"
+      viewBox={`0 ${WALL_TOP_Y} 600 ${VIEW_BOX_HEIGHT}`}
+      preserveAspectRatio="xMidYMin meet"
       role="img"
       aria-label={`Energieniveaus und Wellenfunktionen eines Teilchens im Kasten, n = ${first} bis ${last}`}
     >
@@ -62,19 +65,24 @@ export function EnergyDiagram({
         y2={BOX_FLOOR_Y}
         strokeWidth="2"
       />
-      <text className={styles.axis} x="60" y="30" textAnchor="end">
+      <text className={styles.axis} x="58" y="32" textAnchor="end">
         V=∞
       </text>
-      <text className={styles.axis} x="440" y="30">
+      <text className={styles.axis} x="442" y="32">
         V=∞
       </text>
-      <text className={styles.axis} x={WALL_LEFT_X} y="522" textAnchor="middle">
+      <text
+        className={styles.axis}
+        x={WALL_LEFT_X}
+        y={AXIS_LABEL_BASELINE_Y}
+        textAnchor="middle"
+      >
         0
       </text>
       <text
         className={styles.axis}
         x={WALL_RIGHT_X}
-        y="522"
+        y={AXIS_LABEL_BASELINE_Y}
         textAnchor="middle"
       >
         L

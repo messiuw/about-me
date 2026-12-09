@@ -16,6 +16,15 @@ describe('EnergyDiagram', () => {
     expect(screen.getByText('n=3 · E₃ = 9E₁')).toBeInTheDocument();
   });
 
+  it('renders the axis labels', () => {
+    render(
+      <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
+    );
+    expect(screen.getAllByText('V=∞')).toHaveLength(2);
+    expect(screen.getByText('0')).toBeInTheDocument();
+    expect(screen.getByText('L')).toBeInTheDocument();
+  });
+
   it('hides non-focusable hit areas and reports clicks', () => {
     const onSelect = vi.fn();
     render(
