@@ -32,8 +32,14 @@ export function EnergyLevel({ level, selected, onSelect }: EnergyLevelProps) {
         x2={WALL_RIGHT_X}
         y2={y.toFixed(1)}
         strokeDasharray="4 5"
+        vectorEffect="non-scaling-stroke"
       />
-      <polyline className={styles.wave} fill="none" points={points} />
+      <polyline
+        className={styles.wave}
+        fill="none"
+        vectorEffect="non-scaling-stroke"
+        points={points}
+      />
       <rect
         className={styles.hit}
         data-testid={`hit-${level}`}

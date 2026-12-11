@@ -18,10 +18,10 @@ export interface EnergyDiagramProps {
 }
 
 const WALL_TOP_Y = 14;
-const WALL_BOTTOM_Y = 502;
+const WALL_BOTTOM_Y = BOX_FLOOR_Y + 1;
 const AXIS_LABEL_BASELINE_Y = 520;
 const VIEW_BOX_WIDTH = 600;
-const VIEW_BOX_HEIGHT = AXIS_LABEL_BASELINE_Y - WALL_TOP_Y;
+const VIEW_BOX_HEIGHT = WALL_BOTTOM_Y - WALL_TOP_Y;
 const LEVEL_LABEL_BASELINE_OFFSET = 4;
 
 type Anchor = 'start' | 'middle' | 'end';
@@ -61,7 +61,7 @@ export function EnergyDiagram({
       <svg
         className={styles.diagram}
         viewBox={`0 ${WALL_TOP_Y} ${VIEW_BOX_WIDTH} ${VIEW_BOX_HEIGHT}`}
-        preserveAspectRatio="xMidYMin meet"
+        preserveAspectRatio="none"
         role="img"
         aria-label={`Energieniveaus und Wellenfunktionen eines Teilchens im Kasten, n = ${first} bis ${last}`}
       >
@@ -78,7 +78,8 @@ export function EnergyDiagram({
           y1={WALL_TOP_Y}
           x2={WALL_LEFT_X}
           y2={WALL_BOTTOM_Y}
-          strokeWidth="5"
+          strokeWidth="4.75"
+          vectorEffect="non-scaling-stroke"
         />
         <line
           className={styles.wall}
@@ -86,7 +87,8 @@ export function EnergyDiagram({
           y1={WALL_TOP_Y}
           x2={WALL_RIGHT_X}
           y2={WALL_BOTTOM_Y}
-          strokeWidth="5"
+          strokeWidth="4.75"
+          vectorEffect="non-scaling-stroke"
         />
         <line
           className={styles.wall}
@@ -94,7 +96,8 @@ export function EnergyDiagram({
           y1={BOX_FLOOR_Y}
           x2={WALL_RIGHT_X + 2}
           y2={BOX_FLOOR_Y}
-          strokeWidth="2"
+          strokeWidth="1.9"
+          vectorEffect="non-scaling-stroke"
         />
         {levels.map((level) => (
           <EnergyLevel

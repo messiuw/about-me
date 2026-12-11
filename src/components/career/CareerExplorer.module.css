@@ -4,6 +4,7 @@
   flex-wrap: wrap;
   gap: 40px;
   align-items: center;
+  padding-bottom: 32px;
 }
 
 .figure {
@@ -21,8 +22,7 @@
 }
 
 /* Side by side (figure 460 + gap 40 + side 360): the side column defines the
-   row height and the diagram scales to it without distortion. Top edges always
-   align; bottom edges align only when the figure column is wide enough. */
+   row height and the diagram is stretched vertically to fill it. */
 @container (min-width: 860px) {
   .figure,
   .side {
@@ -35,7 +35,9 @@
 
   .figure > div {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
   }
 }

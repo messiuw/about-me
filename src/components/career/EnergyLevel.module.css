@@ -1,5 +1,5 @@
 .base {
-  stroke-width: 1.5;
+  stroke-width: 1.4;
 }
 
 .wave {
@@ -21,7 +21,7 @@
 
 .idle .wave {
   stroke: var(--color-wave-idle);
-  stroke-width: 1.75;
+  stroke-width: 1.7;
 }
 
 .selected .base {
@@ -30,5 +30,5 @@
 
 .selected .wave {
   stroke: var(--color-accent);
-  stroke-width: 3.5;
+  stroke-width: 3.3;
 }
