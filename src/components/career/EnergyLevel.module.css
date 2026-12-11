@@ -15,11 +15,6 @@
   fill: rgba(27, 42, 74, 0.07);
 }
 
-.label {
-  font-family: var(--font-mono);
-  pointer-events: none;
-}
-
 .idle .base {
   stroke: var(--color-level-idle);
 }
@@ -29,10 +24,6 @@
   stroke-width: 1.75;
 }
 
-.idle .label {
-  fill: var(--color-ink-muted);
-}
-
 .selected .base {
   stroke: var(--color-accent);
 }
@@ -40,8 +31,4 @@
 .selected .wave {
   stroke: var(--color-accent);
   stroke-width: 3.5;
-}
-
-.selected .label {
-  fill: var(--color-accent);
 }

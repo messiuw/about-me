@@ -1,11 +1,8 @@
 import {
   HIT_HEIGHT,
-  LABEL_X,
   WALL_LEFT_X,
   WALL_RIGHT_X,
-  energyFactor,
   levelY,
-  subscript,
   wavePoints,
 } from '../../lib/particleInBox';
 import type { Level } from '../../content/career';
@@ -18,14 +15,12 @@ export interface EnergyLevelProps {
 }
 
 const HIT_WIDTH = 520;
-const LABEL_BASELINE_OFFSET = 4;
 
 export function EnergyLevel({ level, selected, onSelect }: EnergyLevelProps) {
   const y = levelY(level);
   const points = wavePoints(level)
     .map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`)
     .join(' ');
-  const label = `n=${level} · E${subscript(level)} = ${energyFactor(level)}E₁`;
   const state = selected ? styles.selected : styles.idle;
 
   return (
@@ -49,14 +44,6 @@ export function EnergyLevel({ level, selected, onSelect }: EnergyLevelProps) {
         height={HIT_HEIGHT}
         onClick={() => onSelect(level)}
       />
-      <text
-        className={styles.label}
-        x={LABEL_X}
-        y={(y + LABEL_BASELINE_OFFSET).toFixed(1)}
-        fontSize="13"
-      >
-        {label}
-      </text>
     </g>
   );
 }
