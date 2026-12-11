@@ -16,6 +16,22 @@ describe('EnergyDiagram', () => {
     expect(screen.getByText('n=3 · E₃ = 9E₁')).toBeInTheDocument();
   });
 
+  it('renders a label for every level', () => {
+    render(
+      <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
+    );
+    const expected = [
+      'n=1 · E₁ = 1E₁',
+      'n=2 · E₂ = 4E₁',
+      'n=3 · E₃ = 9E₁',
+      'n=4 · E₄ = 16E₁',
+      'n=5 · E₅ = 25E₁',
+    ];
+    for (const text of expected) {
+      expect(screen.getByText(text)).toBeInTheDocument();
+    }
+  });
+
   it('renders the axis labels', () => {
     render(
       <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
@@ -23,6 +39,29 @@ describe('EnergyDiagram', () => {
     expect(screen.getAllByText('V=∞')).toHaveLength(2);
     expect(screen.getByText('0')).toBeInTheDocument();
     expect(screen.getByText('L')).toBeInTheDocument();
+  });
+
+  it('hides the label layer from assistive technology', () => {
+    render(
+      <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
+    );
+    const texts = [
+      ...screen.getAllByText('V=∞'),
+      screen.getByText('n=3 · E₃ = 9E₁'),
+      screen.getByText('0'),
+      screen.getByText('L'),
+    ];
+    for (const element of texts) {
+      expect(element.closest('[aria-hidden="true"]')).not.toBeNull();
+    }
+  });
+
+  it('keeps all text out of the SVG', () => {
+    const { container } = render(
+      <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
+    );
+    expect(container.querySelector('svg text')).toBeNull();
+    expect(screen.getByRole('img').textContent).toBe('');
   });
 
   it('hides non-focusable hit areas and reports clicks', () => {

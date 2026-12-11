@@ -4,6 +4,8 @@
   flex-wrap: wrap;
   gap: 40px;
   align-items: center;
+  /* room for the 0/L labels hanging below the box floor */
+  padding-bottom: 32px;
 }
 
 .figure {
@@ -21,8 +23,7 @@
 }
 
 /* Side by side (figure 460 + gap 40 + side 360): the side column defines the
-   row height and the diagram scales to it without distortion. Top edges always
-   align; bottom edges align only when the figure column is wide enough. */
+   row height and the diagram is stretched vertically to fill it. */
 @container (min-width: 860px) {
   .figure,
   .side {
@@ -33,7 +34,7 @@
     position: relative;
   }
 
-  .figure > svg {
+  .diagram {
     position: absolute;
     inset: 0;
     width: 100%;

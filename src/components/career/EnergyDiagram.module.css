@@ -1,7 +1,47 @@
+.root {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+}
+
 .diagram {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 2.1667cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.start {
+  transform: translateY(-0.875em);
+}
+
+.middle {
+  transform: translate(-50%, -0.875em);
+}
+
+.end {
+  transform: translate(-100%, -0.875em);
+}
+
+.idle {
+  color: var(--color-ink-muted);
+}
+
+.selected {
+  color: var(--color-accent);
 }
 
 .background {
@@ -9,12 +49,21 @@
   fill-opacity: 0.6;
 }
 
-.wall {
+.wall,
+.floor {
   stroke: var(--color-ink);
+  vector-effect: non-scaling-stroke;
+}
+
+.wall {
+  stroke-width: calc(5 * 100cqw / 600);
+}
+
+.floor {
+  stroke-width: calc(2 * 100cqw / 600);
 }
 
 .axis {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  fill: var(--color-ink-muted);
+  font-size: 2.6667cqw;
+  color: var(--color-ink-muted);
 }
