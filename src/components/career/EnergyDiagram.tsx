@@ -15,6 +15,7 @@ export interface EnergyDiagramProps {
   levels: readonly Level[];
   selectedLevel: Level;
   onSelect(level: Level): void;
+  className?: string;
 }
 
 const WALL_TOP_Y = 14;
@@ -52,12 +53,16 @@ export function EnergyDiagram({
   levels,
   selectedLevel,
   onSelect,
+  className,
 }: EnergyDiagramProps) {
   const first = levels[0];
   const last = levels[levels.length - 1];
 
   return (
-    <div className={styles.root}>
+    <div
+      className={className ? `${styles.root} ${className}` : styles.root}
+      style={{ aspectRatio: `${VIEW_BOX_WIDTH} / ${VIEW_BOX_HEIGHT}` }}
+    >
       <svg
         className={styles.diagram}
         viewBox={`0 ${WALL_TOP_Y} ${VIEW_BOX_WIDTH} ${VIEW_BOX_HEIGHT}`}
@@ -78,7 +83,6 @@ export function EnergyDiagram({
           y1={WALL_TOP_Y}
           x2={WALL_LEFT_X}
           y2={WALL_BOTTOM_Y}
-          strokeWidth="4.75"
           vectorEffect="non-scaling-stroke"
         />
         <line
@@ -87,16 +91,14 @@ export function EnergyDiagram({
           y1={WALL_TOP_Y}
           x2={WALL_RIGHT_X}
           y2={WALL_BOTTOM_Y}
-          strokeWidth="4.75"
           vectorEffect="non-scaling-stroke"
         />
         <line
-          className={styles.wall}
+          className={styles.floor}
           x1={WALL_LEFT_X - 2}
           y1={BOX_FLOOR_Y}
           x2={WALL_RIGHT_X + 2}
           y2={BOX_FLOOR_Y}
-          strokeWidth="1.9"
           vectorEffect="non-scaling-stroke"
         />
         {levels.map((level) => (
@@ -105,6 +107,7 @@ export function EnergyDiagram({
             level={level}
             selected={level === selectedLevel}
             onSelect={onSelect}
+            bottomY={WALL_BOTTOM_Y}
           />
         ))}
       </svg>

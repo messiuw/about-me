@@ -12,15 +12,23 @@ export interface EnergyLevelProps {
   level: Level;
   selected: boolean;
   onSelect(level: Level): void;
+  bottomY: number;
 }
 
 const HIT_WIDTH = 520;
 
-export function EnergyLevel({ level, selected, onSelect }: EnergyLevelProps) {
+export function EnergyLevel({
+  level,
+  selected,
+  onSelect,
+  bottomY,
+}: EnergyLevelProps) {
   const y = levelY(level);
   const points = wavePoints(level)
     .map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`)
     .join(' ');
+  const hitTop = y - HIT_HEIGHT / 2;
+  const hitBottom = Math.min(y + HIT_HEIGHT / 2, bottomY);
   const state = selected ? styles.selected : styles.idle;
 
   return (
@@ -31,23 +39,16 @@ export function EnergyLevel({ level, selected, onSelect }: EnergyLevelProps) {
         y1={y.toFixed(1)}
         x2={WALL_RIGHT_X}
         y2={y.toFixed(1)}
-        strokeDasharray="4 5"
-        vectorEffect="non-scaling-stroke"
       />
-      <polyline
-        className={styles.wave}
-        fill="none"
-        vectorEffect="non-scaling-stroke"
-        points={points}
-      />
+      <polyline className={styles.wave} fill="none" points={points} />
       <rect
         className={styles.hit}
         data-testid={`hit-${level}`}
         aria-hidden="true"
         x={WALL_LEFT_X}
-        y={(y - HIT_HEIGHT / 2).toFixed(1)}
+        y={hitTop.toFixed(1)}
         width={HIT_WIDTH}
-        height={HIT_HEIGHT}
+        height={hitBottom - hitTop}
         onClick={() => onSelect(level)}
       />
     </g>

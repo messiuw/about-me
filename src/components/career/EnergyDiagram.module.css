@@ -2,7 +2,6 @@
   position: relative;
   container-type: inline-size;
   width: 100%;
-  aspect-ratio: 600 / 487;
 }
 
 .diagram {
@@ -50,8 +49,18 @@
   fill-opacity: 0.6;
 }
 
-.wall {
+.wall,
+.floor {
   stroke: var(--color-ink);
+  vector-effect: non-scaling-stroke;
+}
+
+.wall {
+  stroke-width: calc(5 * 100cqw / 600);
+}
+
+.floor {
+  stroke-width: calc(2 * 100cqw / 600);
 }
 
 .axis {

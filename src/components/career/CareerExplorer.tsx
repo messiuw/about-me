@@ -24,6 +24,7 @@ export function CareerExplorer({
           levels={levels}
           selectedLevel={selectedLevel}
           onSelect={setSelectedLevel}
+          className={styles.diagram}
         />
       </figure>
       <div className={styles.side}>

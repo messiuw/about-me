@@ -1,5 +1,11 @@
 .base {
-  stroke-width: 1.4;
+  stroke-width: calc(1.5 * 100cqw / 600);
+  stroke-dasharray: calc(4 * 100cqw / 600) calc(5 * 100cqw / 600);
+}
+
+.base,
+.wave {
+  vector-effect: non-scaling-stroke;
 }
 
 .wave {
@@ -21,7 +27,7 @@
 
 .idle .wave {
   stroke: var(--color-wave-idle);
-  stroke-width: 1.7;
+  stroke-width: calc(1.75 * 100cqw / 600);
 }
 
 .selected .base {
@@ -30,5 +36,5 @@
 
 .selected .wave {
   stroke: var(--color-accent);
-  stroke-width: 3.3;
+  stroke-width: calc(3.5 * 100cqw / 600);
 }

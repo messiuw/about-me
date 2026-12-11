@@ -20,8 +20,16 @@ describe('EnergyDiagram', () => {
     render(
       <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
     );
-    expect(screen.getByText('n=1 · E₁ = 1E₁')).toBeInTheDocument();
-    expect(screen.getByText('n=5 · E₅ = 25E₁')).toBeInTheDocument();
+    const expected = [
+      'n=1 · E₁ = 1E₁',
+      'n=2 · E₂ = 4E₁',
+      'n=3 · E₃ = 9E₁',
+      'n=4 · E₄ = 16E₁',
+      'n=5 · E₅ = 25E₁',
+    ];
+    for (const text of expected) {
+      expect(screen.getByText(text)).toBeInTheDocument();
+    }
   });
 
   it('renders the axis labels', () => {
@@ -37,10 +45,14 @@ describe('EnergyDiagram', () => {
     render(
       <EnergyDiagram levels={LEVELS} selectedLevel={1} onSelect={vi.fn()} />,
     );
-    for (const text of ['n=3 · E₃ = 9E₁', '0', 'L']) {
-      expect(
-        screen.getByText(text).closest('[aria-hidden="true"]'),
-      ).not.toBeNull();
+    const texts = [
+      ...screen.getAllByText('V=∞'),
+      screen.getByText('n=3 · E₃ = 9E₁'),
+      screen.getByText('0'),
+      screen.getByText('L'),
+    ];
+    for (const element of texts) {
+      expect(element.closest('[aria-hidden="true"]')).not.toBeNull();
     }
   });
 

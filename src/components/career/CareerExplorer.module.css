@@ -4,6 +4,7 @@
   flex-wrap: wrap;
   gap: 40px;
   align-items: center;
+  /* room for the 0/L labels hanging below the box floor */
   padding-bottom: 32px;
 }
 
@@ -33,11 +34,10 @@
     position: relative;
   }
 
-  .figure > div {
+  .diagram {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    aspect-ratio: auto;
   }
 }
