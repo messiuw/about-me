@@ -1,5 +1,11 @@
 .base {
-  stroke-width: 1.5;
+  stroke-width: calc(1.5 * 100cqw / 600);
+  stroke-dasharray: calc(4 * 100cqw / 600) calc(5 * 100cqw / 600);
+}
+
+.base,
+.wave {
+  vector-effect: non-scaling-stroke;
 }
 
 .wave {
@@ -15,22 +21,13 @@
   fill: rgba(27, 42, 74, 0.07);
 }
 
-.label {
-  font-family: var(--font-mono);
-  pointer-events: none;
-}
-
 .idle .base {
   stroke: var(--color-level-idle);
 }
 
 .idle .wave {
   stroke: var(--color-wave-idle);
-  stroke-width: 1.75;
-}
-
-.idle .label {
-  fill: var(--color-ink-muted);
+  stroke-width: calc(1.75 * 100cqw / 600);
 }
 
 .selected .base {
@@ -39,9 +36,5 @@
 
 .selected .wave {
   stroke: var(--color-accent);
-  stroke-width: 3.5;
-}
-
-.selected .label {
-  fill: var(--color-accent);
+  stroke-width: calc(3.5 * 100cqw / 600);
 }
