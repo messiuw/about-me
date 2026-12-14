@@ -4,6 +4,17 @@
   width: 100%;
 }
 
+/* Mirrors the explorer's side-by-side breakpoint: fill the stretched figure.
+   Resolves against the explorer container, not .root itself. */
+@container (min-width: 860px) {
+  .root {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
 .diagram {
   display: block;
   width: 100%;
